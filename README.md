@@ -15,7 +15,7 @@
 ## 릴리즈 v2026.12.28-v2 (2026-12-28 20:20, **v2.2 갱신 — 01 홍보관 첫 섹션 `1] 탐사 보고서 「세척조의 진실」` 삽입 + 5개 ZIP**) — 바이오스틸 v2 최종본
 
 - Release 페이지: https://github.com/bio-steel/bio-steel-deploy-/releases/tag/v2026.12.28-v2
-- ZIP 5개 합계: **230,310,021 B (219.64 MiB)** / 압축 해제 후 **235,619,979 B (224.70 MiB)** — **107개 파일**
+- ZIP 5개 합계: **230,310,018 B (219.64 MiB)** / 압축 해제 후 **235,619,979 B (224.70 MiB)** — **107개 파일**
 - 구성: `index.html` · `robots.txt` · `sitemap.xml` · 검색엔진 소유확인 3개(웹 루트) · `assets/`(css·js·img·video) · `api/` · `admin/` · `sql/`
 - 7탭(KO/EN): 01 홍보관 · 02 개요 · 03 기술·연구 · 04 경제성·산출기(LCC 6기둥) · 05 제품 라인업 · 06 현장 실증 · 07 FAQ·문의
 
@@ -44,7 +44,7 @@
 
 | # | ZIP 파일 | 크기 | SHA256 | 들어 있는 내용 |
 |---|---|---|---|---|
-| 01 | `biosteel-web-v2-2026-12-28-part1of5-core.zip` | 26,971,827 B (25.72 MiB) | `47882d018fee82c6c96af6d611ab78db9f9bb3c19864883d2573fefcaf6988d6` | 91개 파일 — `index.html`, `robots.txt`, `sitemap.xml`, **소유확인 3개**, `api/`, `admin/`, `sql/`, `assets/css`, `assets/js`, `assets/img`(신규 탐사 다큐 포스터 포함), `assets/video/*.srt`(신규 `degreasing-truth-docu.srt` 포함) |
+| 01 | `biosteel-web-v2-2026-12-28-part1of5-core.zip` | 26,971,824 B (25.72 MiB) | `b49a04edfb72e117215eb2fdf6adb92bdf45a6b536bb383bf8c564fedc865133` | 91개 파일 — `index.html`, `robots.txt`, `sitemap.xml`, **소유확인 3개**, `api/`, `admin/`, `sql/`, `assets/css`, `assets/js`, `assets/img`(신규 탐사 다큐 포스터 포함), `assets/video/*.srt`(신규 `degreasing-truth-docu.srt` 포함) |
 | 02 | `biosteel-web-v2-2026-12-28-part2of5-video.zip` | 55,364,825 B (52.80 MiB) | `1bcb6a62ceb5224170bfe5f5f40994bc3b3ab5221a4acebc1ed3610b85985332` | 2개 파일 — `degrease-steel-cases.mp4`(2:10), `degrease-steel-principle.mp4`(1:53) |
 | 03 | `biosteel-web-v2-2026-12-28-part3of5-video.zip` | 55,121,464 B (52.57 MiB) | `2488712018bea982a3ed56da131c114e206a626d8c14b1d54059f4ec8200d70e` | 4개 파일 — `degrease-oil-rejection.mp4`(1:51) + `biosteel-promo-web-v2.mp4`, `biosteel-promo-en.mp4`, `biosteel-promo-es.mp4` |
 | 04 | `biosteel-web-v2-2026-12-28-part4of5-video.zip` | 56,240,668 B (53.64 MiB) | `193bcbab2a76c7841c93e0638301f888c1d66cf1b6cb5005aef6e97627b37d33` | 9개 파일 — `biosteel-promo-zh.mp4`, `biosteel-promo-web.mp4` + 제품별 솔루션 영상 7편(`prod-alumin`, `prod-boiler`, `prod-cooling`, `prod-descaler`, `prod-gang`, `prod-sechacin`, `prod-soil`) |
