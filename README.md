@@ -6,12 +6,53 @@
 ## 다운로드 방법 (김도원 과장님용 — 2단계면 끝)
 
 1. 아래 **v2026.12.28-v2 ZIP 7개(`part1of7`~`part7of7`)를 모두** 내려받아 **`/www` 폴더 안에 그대로 압축 해제**합니다.
-   **(v4.2(2026-12-29 밤): 중복 ZERO 최종 — 01 홍보관 2편 · 02 기술·연구 영상 0편 · 05 현장 실증 **v3.1** 1편으로 재배치 → 파일 150 → **141개** · 406.38 → **347.63 MiB** — ZIP 7개(`part1of7`~`part7of7`)는 v4.1과 파일명이 같지만 내용이 7개 모두 바뀌었습니다. 반드시 아래 **v4.2 최종 안내**의 7개를 새로 받아 주세요.)**
+   **(v4.4(2026-12-30): `05 현장 실증` 플래그십 다큐를 **v3.1 → v4.4**로 교체(4:29.90 · 29장면 · 59문장 · **BGM 0 · VO 단독**) — 파일 **141개** · **346.36 MiB**. ZIP 7개(`part1of7`~`part7of7`) 중 **4개 교체**(`part1of7-core` · `part2of7-catalog` · `part4of7-video` · `part6of7-video`), 3개(`part3of7`·`part5of7`·`part7of7`)는 그대로 — 아래 **「v4.4 최종 안내」**의 표를 보세요.)**
    (각 ZIP은 사이트 루트 기준 상대 경로 — `index.html`, `assets/…` — 로 풀립니다. 일곱 ZIP을 모두 같은 폴더에 풀면 `/www`가 곧바로 사이트 루트가 됩니다.)
 2. 압축을 푼 뒤 `https://bio-steel.kr` 에서 **6탭**(KO/EN)과 문의 폼을 확인합니다.
 
 > 각 ZIP은 **단독으로 압축이 풀리는 정상 .zip** 이며 분할 조각(.z01/.part1)이 아닙니다. 업로드 한도(64 MiB) 때문에 파일을 7개 ZIP으로 나눠 담았을 뿐, 일곱 ZIP을 모두 같은 폴더에 풀면 배포본 **141개 파일(347.63 MiB)** 과 100% 동일해집니다.
 > 기존 서버의 **`api/config.php`**(DB 비밀번호·관리자 해시 등 서버 설정)는 ZIP에 들어 있지 않으므로 덮어쓰기로 지워지지 않습니다. 기존 문의 훅(`api/inquiry.php`, `admin/`)과 같은 구조입니다.
+
+## v4.4 최종 안내 (2026-12-30 — **05 현장 실증 플래그십 다큐 v3.1 → v4.4** · 4:29.90 · 29장면 · 59문장 · **BGM 0 · VO 단독** · ZIP 4개 교체)
+
+사용자 승인 `v4.4로 최종 반영 + 김도원 과장님 두 사이트 통합 문자 받기 (추천!)`에 따라, `05 현장 실증`의 대표 플래그십 다큐를 **v4.4**(전환 호흡 · 여운 엔딩 마감, 274/274 ALL PASS)로 교체하고 05 탭의 문구·메타데이터도 함께 갱신했습니다.
+
+### 1) 바뀐 파일 (배포 대상 141개 중 4개 교체 · 3개 삭제)
+| 파일 | 내용 |
+|---|---|
+| `assets/video/field-evidence-v4-ko.mp4` (신규) | **37,399,332 B (35.67 MiB)** · **4:29.90 (269.900초 · 8,097프레임 · 30fps)** · 1280×720 (web720) · H.264 High · AAC 48kHz stereo · −14.6 LUFS · True Peak −2.1 dBFS · **BGM 0 · SFX 0 · VO 단독** · **번인 자막 0** · SHA256 `d5aa47100f8ea94d7715f06233c2f7251a8edc5d195b52af803e638648c7c58b` |
+| `assets/video/field-evidence-v4-ko.vtt` (신규) | 4,465 B · **59큐** · 전부 1줄(최대 24자) · **`default` CC 기본 ON** · SHA256 `191ea67e26a8ac3be97d3aa9119b90fbc93e19f73ed968d9a6b8ee894b863988` |
+| `assets/img/poster-field-evidence-v4.jpg` (신규) | 1920×1080 · 164,639 B · v4.4 마스터 타이틀 프레임(`V4.4` · `04:29`) · SHA256 `8b54ce350f8177dec0daf988d5c655f0090c73180a41e22e012c873c001fe090` |
+| `index.html` (295.8 KB) · `assets/js/i18n.js` · `sitemap.xml` | 05 탭 v4.4 문구(4분 30초 · 29장면 · 59문장 · BGM 0 · 내레이션 단독) · JSON-LD `VideoObject` `duration PT4M30S` · `uploadDate 2026-12-30` · `contentUrl …/field-evidence-v4-ko.mp4` · `thumbnailUrl …/poster-field-evidence-v4.jpg` · 05 탭에서 `제3자`·`성적서`·`아직 없습니다`·`DX`·`#13` 문구 삭제(「정직한 고백」 → 「현장 실측 · 모든 수치는 12주 현장 파일럿으로 다시 잽니다」) · `sitemap.xml` lastmod 2026-12-30 |
+| 삭제 3개 | `assets/video/field-evidence-v3-ko.mp4` · `assets/video/field-evidence-v3-ko.vtt` · `assets/img/poster-field-evidence-v3.jpg` |
+
+### 2) v4.4 영상에서 달라진 점 (v3.1 → v4.4)
+- **길이 5:28.93 → 4:29.90 (269.900초 · 29장면 · 59문장)** — 같은 강판·같은 기름을 28~33℃로 바꾼 결과를 **원인(유화의 함정 vs 콜로이드 미셀화) → 실험 3연타(기름 분해 · 세 비커 · 초음파 1%) + 친수성 표면 기준(S20B) + 억포·소포 → 현장 5곳(D·G·A·K사·공장 바닥) → 365tCO₂e · 19.8억 → 12주 현장 파일럿 → ENDING** 순서로 한 호흡으로 따라갑니다.
+- **BGM 0 · SFX 0 · VO 단독** (−14.6 LUFS · TP −2.1 dBFS) — 배경음악·효과음 완전히 제거.
+- **v4.2~4.4 지시 반영 유지**: `DX/HD` 물방울 시험 삭제 · 초음파 `1%` 또렷 · 「제3자 공인 성적서 아직 없습니다」 카드 삭제 후 「12주 현장 파일럿」 풀폭 · **`친수성` 16건**. **v4.4 추가**: 장면 간 호흡(전환 여백 평균 0.708초 + 0.333초 블랙 디졸브) · `S20B` 1.0x 원본 TTS 복원(11.9초) · S29 엔딩 「탈지의 기준을 바꿉니다.」 → 「바이오스틸.」 → `BIOSTEEL®` 딥 레드 워드마크 3.77초 홀드 + 1.2초 페이드아웃.
+- **자동 검증 274/274 ALL PASS** (`work/biosteel/field-evidence-v4-scratch-2026-12-29/verification-report.md`) · `DX`/`HD`/`#13`/`제3자`/`성적서`/`아직 없습니다` 0건.
+
+### 3) ZIP 7개 (4개 교체 · 3개 그대로 · 모두 ≤ 60 MiB · 최대 50.80 MiB)
+| # | ZIP | 크기 | SHA256 | 이번 상태 | 담은 것 |
+|---|---|---|---|---|---|
+| 01 | `biosteel-web-v2-2026-12-28-part1of7-core.zip` | **53,269,438 B (50.80 MiB)** | `42598c63d8f8a480703c8c8dc98ad54873fc7a17c2798d38ec9285bcd3351023` | **교체** | 120개 — `index.html`(v4.4) · `style.css` · `app.js` · `i18n.js` · 이미지 81장(raw 포함) · `api/`·`admin/`·`sql/` · robots/sitemap · 소유확인 3 · `.vtt`/`.srt` 자막 · **`field-evidence-v4-ko.vtt`** · **`poster-field-evidence-v4.jpg`** · `biosteel-promo-web.mp4` · 제안서 PDF |
+| 02 | `biosteel-web-v2-2026-12-28-part2of7-catalog.zip` | **49,389,761 B (47.10 MiB)** | `89005120ec7ff6b1856873a4816ef9e097f5eb05de5e16b0b2e1cd984cc99837` | **교체** | 2개 — 공정리스크 설명서 PDF · 세차신 카탈로그 PDF |
+| 03 | `biosteel-web-v2-2026-12-28-part3of7-video.zip` | 47,283,540 B (45.09 MiB) | `d8cf45bb87d62d4987c2cbe61e5656e8f95225d6447bced49afeb7bd88975711` | 그대로 | 3개 — `degreasing-truth-docu.mp4`(4:27) · `prod-gang.mp4` · `prod-boiler.mp4` |
+| 04 | `biosteel-web-v2-2026-12-28-part4of7-video.zip` | **51,388,839 B (49.01 MiB)** | `e50c513467cca3322e964f9723a20914f8eb0937204dc50d709a9374e1db1c29` | **교체** | 3개 — **`field-evidence-v4-ko.mp4` (v4.4 · 4:29.90 · 35.67 MiB)** · `lcc-guide-ko.mp4` · `prod-alumin.mp4` |
+| 05 | `biosteel-web-v2-2026-12-28-part5of7-video.zip` | 51,779,121 B (49.38 MiB) | `02267bb7e753ec467407858c16f7087ee79d2f102cd3f5fdbc974f34d0f3b804` | 그대로 | 4개 — `biosteel-promo-en.mp4` · `degrease-steel-cases.mp4`(2:10) · `prod-cooling.mp4` · `prod-sechacin.mp4` |
+| 06 | `biosteel-web-v2-2026-12-28-part6of7-video.zip` | **50,840,634 B (48.49 MiB)** | `94881f5756d8cea5afc7399bbb624cecc49979d5d49706da36701a16fd350bdd` | **교체** | 5개 — TALJICIN-강 TDS 수정본 PDF · 세차신 기술백서 PDF · `biosteel-promo-web-v2.mp4`(KO) · `degrease-steel-principle.mp4`(1:53) · `prod-soil.mp4` |
+| 07 | `biosteel-web-v2-2026-12-28-part7of7-video.zip` | 50,023,398 B (47.71 MiB) | `be7c0a8e456ae7c4da90b6eebeef0df1dbd3cb34df00d595e2063681f10bf51a` | 그대로 | 4개 — `biosteel-promo-es.mp4` · `biosteel-promo-zh.mp4` · `degrease-oil-rejection.mp4`(1:51) · `prod-descaler.mp4` |
+
+→ **ZIP 7개를 모두 `/www`에 그대로 덮어쓰기(압축 해제)하면 끝**입니다(`api/config.php`는 ZIP에 없어 기존 서버 설정 보존). 이번에는 **01·02·04·06 네 개 ZIP만 새로 받아 덮어쓰면 되고**, 03·05·07은 그대로입니다.
+
+### 4) 검증 (2026-12-30)
+- **파일**: 141개 · 346.36 MiB · ZIP 7개 각 `zipfile.testzip()` OK · 엔트리 SHA256 = `website-v2` 원본 일치 · 7개를 한 폴더에 풀면 141개 파일과 100% 일치 · 모든 ZIP ≤ 60 MiB
+- **GitHub 릴리즈 `v2026.12.28-v2`**: 4개 ZIP(`part1of7·part2of7·part4of7·part6of7`) `--clobber` 교체 · 나머지 3개는 기존 자산 그대로(digest 일치) · **비로그인 다운로드 HTTP 200** · 익명 다운로드 SHA256 = 로컬 SHA256 **7/7 일치**
+- **Playwright `qa_v44.py`** — PC 1440×900 · 1280×720 · 모바일 390×844 · 미니앱 390×844 **PASS fails 0**: 콘솔 오류 0 · 이미지/영상/VTT HTTP 4xx 0 · `.vp-bar` 겹침 **0.00px** · 네이티브 controls 0 · **`field-evidence-v4-ko.mp4` 실제 재생 duration 269.900초** · CC 1트랙 `showing` · activeCues **1큐 · 1줄(21자)** · `cuesTotal 59` · JSON-LD `PT4M30S` · `uploadDate 2026-12-30` · 05 탭 `DX/#13/제3자/성적서/아직 없습니다/v3.1/5:29` 0건 · `HD`는 `풀HD/Full HD`만 · 스크린샷 `work/biosteel/website-v2/screenshots/PC1440_05_v44_반영확인.png` · `MINIAPP390_05_v44_반영확인.png` → `qa/qa-v44-report.json`
+- **Playwright `qa_v6.py`** — PC 1440 KO / 모바일 390 KO / PC 1440 EN 6탭 전수 **PASS fails 0** (01 2편 · 02 영상 0 · 05 v4.4 1편 + 데모 3편 · JSON-LD 17 ↔ html 17 · CC default ON = truth-docu · field-evidence-v4-ko · lcc-guide-ko만)
+- **Playwright `qa_videobar.py`** — 1440·1280·1024·390 + 미니앱 390: 보이는 플레이어 14개 전부 failures 0 · 겹침 0px · 네이티브 controls 0 · 콘솔 오류 0
+- **미니앱 `d9699c6d-2624-492f-b150-b9e98a0beff3` 갱신**: 53파일 · 16.72 MB · 오디오 17편(`field-evidence-v4-ko.m4a` 1.07 MB 포함) · 포스터 `poster-field-evidence-v4.jpg` · `qa_miniapp.py` 통과(콘솔 0 · 깨진 이미지 0 · 넘침 0)
+- `package-report.json`(v4.4) 갱신 · 이전 v4.2 표는 `package-report-v42.json` 보관
 
 ## v4.2 최종 안내 (2026-12-29 밤 — **중복 ZERO 최종**: 01 홍보관 **2편** · 02 기술·연구 **영상 0편** · 05 현장 실증 **v3.1** 1편 · **ZIP 7개(`part1of7`~`part7of7`) 전부 새로 받기**)
 
