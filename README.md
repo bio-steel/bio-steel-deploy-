@@ -43,7 +43,7 @@
 ### 4) ZIP 7개 (각 ≤ 60 MiB · **기존 part*of5 5개는 삭제됨**)
 | # | ZIP | 크기 | SHA256 | 담은 것 |
 |---|---|---|---|---|
-| 01 | `biosteel-web-v2-2026-12-28-part1of7-core.zip` | **58,990,606 B (56.26 MiB)** | `08417821d83c20e54556375b08674d7dabf7bb36d3598c7992fd0ebc7db51817` | 127개 — index.html·css·js·images(raw 8K 포함)·api/admin/sql·robots/sitemap·SEO 확인파일·`biosteel-promo-web.mp4`·제안서 PDF |
+| 01 | `biosteel-web-v2-2026-12-28-part1of7-core.zip` | **58,990,585 B (56.26 MiB)** | `da50f84ce77291476452cb11c1cca68bd91245160aee9188d768d0409b967458` | 127개 — index.html·css·js·images(raw 8K 포함)·api/admin/sql·robots/sitemap·SEO 확인파일·`biosteel-promo-web.mp4`·제안서 PDF |
 | 02 | `biosteel-web-v2-2026-12-28-part2of7-catalog.zip` | **59,909,195 B (57.13 MiB)** | `7dc77152ec750975c5794684e0dac1d6635614267f18de1d4ea4b44921906a32` | 2개 — `세차신_카탈로그_2026-12-29.pdf` · `biosteel-promo-es.mp4` |
 | 03 | `biosteel-web-v2-2026-12-28-part3of7-video.zip` | **56,282,993 B (53.68 MiB)** | `5d9c58066c28ab6b4d86a2d656b84fbb2c47f60ff4a62b6215bf8e8cb35d68e7` | 3개 — `degreasing-truth-docu.mp4` · `tech-research-ko.mp4` · `세차신_기술백서_2026-12-29.pdf` |
 | 04 | `biosteel-web-v2-2026-12-28-part4of7-video.zip` | **58,167,061 B (55.47 MiB)** | `064e131ff7997bc3701b8ed56e66f163c15001f6afc401ddee683a72838d24f5` | 3개 — `field-evidence-v2-ko.mp4` · `degrease-oil-rejection.mp4` · 공정리스크 설명서 PDF |
