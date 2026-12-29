@@ -1,17 +1,65 @@
 # BIOSTEEL v2 Website (https://bio-steel.kr) — Deployment Releases
 
-바이오스틸(bio-steel.kr) v2 홈페이지 — PC형 7탭 B2B 포털 + 6기둥 LCC 절감 산출기 — 의 배포용 완본 파일을 GitHub Release로 제공합니다.
+바이오스틸(bio-steel.kr) v2 홈페이지 — PC형 **6탭** B2B 포털(2026-12-29 무중복 다이어트) + 6기둥 LCC 절감 산출기 — 의 배포용 완본 파일을 GitHub Release로 제공합니다.
 사이트 소스 파일은 저장소 Git 트리에 두지 않고, 각 버전의 Release ZIP 자산으로만 배포합니다.
 
 ## 다운로드 방법 (김도원 과장님용 — 2단계면 끝)
 
-1. 아래 **v2026.12.28-v2 ZIP 5개를 모두** 내려받아 **`/www` 폴더 안에 그대로 압축 해제**합니다.
-   **(이미 v2.9까지 올리셨다면, v3.0에서 바뀐 `part1of5-core.zip` 하나만 다시 받아 덮어쓰면 됩니다 — 아래 'v3.0 최종 델타 안내' 참고. 아직 v2.6 이전이라면 `part2of5-video.zip` · `part3of5-video.zip`도 함께 올려 주세요.)**
-   (각 ZIP은 사이트 루트 기준 상대 경로 — `index.html`, `assets/…` — 로 풀립니다. 다섯 ZIP을 모두 같은 폴더에 풀면 `/www`가 곧바로 사이트 루트가 됩니다.)
-2. 압축을 푼 뒤 `https://bio-steel.kr` 에서 7탭(KO/EN)과 문의 폼을 확인합니다.
+1. 아래 **v2026.12.28-v2 ZIP 7개(`part1of7`~`part7of7`)를 모두** 내려받아 **`/www` 폴더 안에 그대로 압축 해제**합니다.
+   **(v4.0은 파일이 150개 · 398.7 MiB로 커져 ZIP이 5개 → 7개로 늘었습니다. 예전 `part1of5`~`part5of5` 5개는 교체·삭제되었으니 반드시 아래 7개를 모두 받아 주세요.)**
+   (각 ZIP은 사이트 루트 기준 상대 경로 — `index.html`, `assets/…` — 로 풀립니다. 일곱 ZIP을 모두 같은 폴더에 풀면 `/www`가 곧바로 사이트 루트가 됩니다.)
+2. 압축을 푼 뒤 `https://bio-steel.kr` 에서 **6탭**(KO/EN)과 문의 폼을 확인합니다.
 
-> 각 ZIP은 **단독으로 압축이 풀리는 정상 .zip** 이며 분할 조각(.z01/.part1)이 아닙니다. 업로드 한도(64 MiB) 때문에 파일을 5개 ZIP으로 나눠 담았을 뿐, 다섯 ZIP을 모두 같은 폴더에 풀면 배포본 123개 파일과 100% 동일해집니다.
+> 각 ZIP은 **단독으로 압축이 풀리는 정상 .zip** 이며 분할 조각(.z01/.part1)이 아닙니다. 업로드 한도(64 MiB) 때문에 파일을 7개 ZIP으로 나눠 담았을 뿐, 일곱 ZIP을 모두 같은 폴더에 풀면 배포본 150개 파일과 100% 동일해집니다.
 > 기존 서버의 **`api/config.php`**(DB 비밀번호·관리자 해시 등 서버 설정)는 ZIP에 들어 있지 않으므로 덮어쓰기로 지워지지 않습니다. 기존 문의 훅(`api/inquiry.php`, `admin/`)과 같은 구조입니다.
+
+## v4.0 최종 안내 (2026-12-29 — **6탭 다이어트 + 05 현장 실증 v2 + PDF 5종 + 세차신 선박·항공·중장비 + 02 기술·연구 v2 영상** · **ZIP 7개 전부 새로 받기**)
+
+사용자가 확정한 「홈피 다이어트」 설계를 그대로 반영했습니다 — **중복 0 · 빈 번호 0의 `01~06` 6탭**으로 재정렬하고, `05 현장 실증 v2` 플래그십 다큐·11행 비교표·12주 파일럿, `02 기술·연구` 콜로이드 미셀화·안전·법적 지원, `03 경제성` 6대 경영가치 워터폴, `06 FAQ·문의` 공식 PDF 5종을 넣었습니다.
+
+### 1) 6탭 구조 (구 `02 개요` 통째 삭제 · 번호 01→06 빈칸 없음)
+| 탭 | 내용 |
+|---|---|
+| **01 홍보관** | 대표 딱 3편 — ① 탐사 보고서 「세척조의 진실」 ② BIOSTEEL® 기업 홍보영상 4개 국어 ③ **현장 실증 v2 플래그십 다큐(KO·EN)** *(구 `3] 16:9 현장 실증 3편`·`제품별 솔루션 영상 7편`은 01에서 삭제)* |
+| **02 기술·연구** (구 03) | **유화에서 콜로이드 미셀화로 — 02 기술·연구 v2 영상**(2:28.87 · CC 기본 ON 1줄) · **콜로이드 미셀화(나노 입자화 분산)** 신규 섹션 · **안전·법적 리스크 대응 지원**(중대재해처벌법·산업안전보건법, “면책 보장 아님” 고지) · 기존 R&D·9 STEP·표면과학 |
+| **03 경제성·산출기** (구 04) | LCC 가이드 v2.1 + 시뮬레이터 + **6대 경영가치 워터폴**(TCO·OEE·QUALITY·SAFETY·LEGAL RISK·ESG, “현장 실증 전 목표 모델”, **19.8억/365t** 12-17 통일값, 표준 제안서 PDF 20억/1,200t 비교 각주) + 탄소·CBAM |
+| **04 제품 라인업** (구 05) | 제품 카드 6종의 **상단 중복 사진 삭제**(영상 플레이어 카드만 한 번) · **세차신 멀티섹터 밴드** — 선박·항공·상용·중장비 8K 무텍스트 실사 3장 + SAN 카드 항공기 사진 교체 |
+| **05 현장 실증 v2** (구 06) | **KO 5:34 · EN 5:21 플래그십 다큐**(web720 · 1줄 .vtt 기본 ON) · **11행 비교표** · **실험 6종 + DPF 확장 사례** · **D사·G사(4K CNC)·A사·K사·공장 바닥** · **16:9 데모 3편(단일 소유)** · **12주 파일럿 4단계 + 실측 5항목** · “정직한 고백”(제3자 공인 없음) |
+| **06 FAQ·문의** (구 07) | FAQ + **자료실 공식 PDF 5종** + 문의 폼 |
+
+### 2) 새로 넣은 파일 (150개 · 398.73 MiB)
+- **영상**: `field-evidence-v2-ko.mp4`(34.07 MiB) · `field-evidence-v2-en.mp4`(33.82 MiB) · `tech-research-ko.mp4`(14.60 MiB · v2) + `field-evidence-v2-{ko,en}.vtt` · `tech-research-ko.vtt`
+- **PDF 5종 (`assets/docs/`)**: `BIOSTEEL_탈지신-강_공정리스크관리_제안서.pdf`(484,563 B) · `…_설명서.pdf`(923,751 B) · `세차신_기술백서_2026-12-29.pdf`(5,701,205 B) · `세차신_카탈로그_2026-12-29.pdf`(49,356,160 B) · **`TALJICIN-강_TDS_2026-12-29_수정본.pdf`(3,769,789 B — 19:33 최종본: 헤더·푸터 `BIOSTEEL®` 통일 · 구리 주소 · www.bio-steel.kr · SHA256 `6ca8dbd3720f4e71bd7bbae442c2df9621cde3499289e5bd2c848b9a5971068f`)**
+- **이미지**: `poster-field-evidence-v2.jpg` · `poster-tech-research-ko.jpg` · `sechacin-{marine,aviation,heavy}.jpg` · `sechacin-san.jpg`(항공기로 교체) + 8K 마스터 `assets/img/raw/*-8k.jpg` 5장
+- **HTML/CSS/JS**: `index.html` · `assets/css/style.css`(portal.css v4.0 블록) · `assets/js/app.js`(6탭 라우터·TAB_ALIAS) · `assets/js/i18n.js`(6탭 meta·`.sr-only` 등)
+
+### 3) 지킨 규칙
+- 공식 딥레드 **BIOSTEEL®** 워드마크 + **보현채우미 CIRCLE 100%** CI 그대로
+- 전 영상 `.vp` 외부 재생 바(**네이티브 controls 0 · 겹침 0px · 16:9 contain**) — 통제 영상 21개(+인트로 1)
+- **CC 1줄 규칙**: `<track default>` 있는 5편(탐사 보고서·field-evidence-v2 KO/EN·tech-research-ko·lcc-guide-ko)만 기본 ON, 나머지 OFF
+- 금지어 0건: 타 브랜드·타 사업 / 고객사 실명(동국·구미·광성) / `stay home` / `클로이드`·`아인` / `매우 낮음`(거품) — **거품은 “정성 관찰 · 수치 미측정”**, `#21 억포·소포` 과장 표현 삭제 · **원액 pH 숫자(13.2/13.5) 공개 HTML 0건 → “강알칼리성 · 최신 SDS 기준”**
+- JSON-LD `VideoObject` 16건(신규 3: field-evidence-v2 KO/EN·tech-research-ko) · `sitemap.xml` lastmod 2026-12-29
+
+### 4) ZIP 7개 (각 ≤ 60 MiB · **기존 part*of5 5개는 삭제됨**)
+| # | ZIP | 크기 | SHA256 | 담은 것 |
+|---|---|---|---|---|
+| 01 | `biosteel-web-v2-2026-12-28-part1of7-core.zip` | **58,990,606 B (56.26 MiB)** | `08417821d83c20e54556375b08674d7dabf7bb36d3598c7992fd0ebc7db51817` | 127개 — index.html·css·js·images(raw 8K 포함)·api/admin/sql·robots/sitemap·SEO 확인파일·`biosteel-promo-web.mp4`·제안서 PDF |
+| 02 | `biosteel-web-v2-2026-12-28-part2of7-catalog.zip` | **59,909,195 B (57.13 MiB)** | `7dc77152ec750975c5794684e0dac1d6635614267f18de1d4ea4b44921906a32` | 2개 — `세차신_카탈로그_2026-12-29.pdf` · `biosteel-promo-es.mp4` |
+| 03 | `biosteel-web-v2-2026-12-28-part3of7-video.zip` | **56,282,993 B (53.68 MiB)** | `5d9c58066c28ab6b4d86a2d656b84fbb2c47f60ff4a62b6215bf8e8cb35d68e7` | 3개 — `degreasing-truth-docu.mp4` · `tech-research-ko.mp4` · `세차신_기술백서_2026-12-29.pdf` |
+| 04 | `biosteel-web-v2-2026-12-28-part4of7-video.zip` | **58,167,061 B (55.47 MiB)** | `064e131ff7997bc3701b8ed56e66f163c15001f6afc401ddee683a72838d24f5` | 3개 — `field-evidence-v2-ko.mp4` · `degrease-oil-rejection.mp4` · 공정리스크 설명서 PDF |
+| 05 | `biosteel-web-v2-2026-12-28-part5of7-video.zip` | **56,319,910 B (53.71 MiB)** | `d34a47114025b87d764ae97a2b0ab2de52643fb6e7033eae142a7b810eb10e51` | 3개 — `field-evidence-v2-en.mp4` · `biosteel-promo-web-v2.mp4` · `biosteel-promo-en.mp4` |
+| 06 | `biosteel-web-v2-2026-12-28-part6of7-video.zip` | **59,714,016 B (56.95 MiB)** | `b94842cd6372e29eb0257b4713115e2a359b8e1d74cd02d1aab87ef736c9c73a` | 3개 — `degrease-steel-cases.mp4` · `degrease-steel-principle.mp4` · **TALJICIN-강 TDS 최종 수정본** |
+| 07 | `biosteel-web-v2-2026-12-28-part7of7-video.zip` | **57,593,073 B (54.93 MiB)** | `67c5cf8105d719f027025b2d6de50762a6d0c381348dcdcf81dcb5092559f935` | 9개 — `biosteel-promo-zh.mp4` · `lcc-guide-ko.mp4` · `prod-*.mp4` 7편 |
+
+→ **7개 ZIP을 모두 `/www`에 그대로 풀면** 배포본 150개 파일이 완성됩니다(`api/config.php`는 ZIP에 없어 기존 서버 설정 보존). 업로드 후 **HTTP 200 · 전 ZIP SHA256 일치 · 7개 압축 해제 결과가 배포본 150개와 해시 100% 일치**를 확인했습니다.
+
+### 5) 검증 (Playwright · 로컬 HTTP 서버)
+- **PC 1440×900 (KO·EN) · Mobile 390×844 (KO) × 6탭 전수**: 콘솔 오류 **0** · 페이지 오류 **0** · 이미지 깨짐 **0** · 가로 넘침 **0** · 탭 6개 `01~06` · 한 번에 패널 1개 · `aria-selected` 정상 → `qa/qa-v6-report.json` **PASS**
+- **영상**: `.vp` 21개 — 네이티브 `controls` 0 · 재생 바 겹침 **0px** · 16:9 contain · CC 기본값 5편 ON / 나머지 OFF → `qa/qa-videobar-report.json` (1440/1280/1024/390 + 미니앱 390 전부 failures=0)
+- **PDF 5종**: 링크 5개 = 파일 5개 존재(소문자·대소문자 일치) 확인
+- **구조 카운트**: 비교표 11행 · 현장 5 · 실험 6 · 파일럿 4단계 + 실측 5 · 자료실 5 · 섹터 3 · 워터폴 6기둥 · 제품 상단 사진 0
+- **미니앱 `d9699c6d-2624-492f-b150-b9e98a0beff3`** 갱신: 56파일 · 19.13 MB(한도 80/30,720) · 6탭 전환·버튼 내비·산출기·문의 핸드오프 통과 · PDF 링크는 용량 제한으로 `https://bio-steel.kr/assets/docs/…` 절대 링크
+- 증빙 스크린샷: `screenshots/PC1440_스틸_6탭_홍보관.png` · `PC1440_스틸_04_제품라인업_중복삭제.png` · `PC1440_스틸_04_세차신_선박항공.png` · `PC1440_스틸_05_현장실증_v2.png` · `PC1440_스틸_06_자료실_PDF5종.png` (+ 비교표 11행 · 12주 파일럿 · 02 기술연구 v2/미셀화/안전지원 · 03 가치워터폴)
 
 ## v3.0 최종 델타 안내 (2026-12-29 17:45 — **part1of5-core.zip 하나만** 덮어쓰기 · BIOSTEEL® 공식 고정 워드마크 로고 반영)
 
