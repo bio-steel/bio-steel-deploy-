@@ -6,12 +6,35 @@
 ## 다운로드 방법 (김도원 과장님용 — 2단계면 끝)
 
 1. 아래 **v2026.12.28-v2 ZIP 5개를 모두** 내려받아 **`/www` 폴더 안에 그대로 압축 해제**합니다.
-   **(이미 v2.8까지 올리셨다면, v2.9에서 바뀐 `part1of5-core.zip` 하나만 다시 받아 덮어쓰면 됩니다 — 아래 'v2.9 최종 델타 안내' 참고. 아직 v2.6 이전이라면 `part2of5-video.zip` · `part3of5-video.zip`도 함께 올려 주세요.)**
+   **(이미 v2.9까지 올리셨다면, v3.0에서 바뀐 `part1of5-core.zip` 하나만 다시 받아 덮어쓰면 됩니다 — 아래 'v3.0 최종 델타 안내' 참고. 아직 v2.6 이전이라면 `part2of5-video.zip` · `part3of5-video.zip`도 함께 올려 주세요.)**
    (각 ZIP은 사이트 루트 기준 상대 경로 — `index.html`, `assets/…` — 로 풀립니다. 다섯 ZIP을 모두 같은 폴더에 풀면 `/www`가 곧바로 사이트 루트가 됩니다.)
 2. 압축을 푼 뒤 `https://bio-steel.kr` 에서 7탭(KO/EN)과 문의 폼을 확인합니다.
 
-> 각 ZIP은 **단독으로 압축이 풀리는 정상 .zip** 이며 분할 조각(.z01/.part1)이 아닙니다. 업로드 한도(64 MiB) 때문에 파일을 5개 ZIP으로 나눠 담았을 뿐, 다섯 ZIP을 모두 같은 폴더에 풀면 배포본 122개 파일과 100% 동일해집니다.
+> 각 ZIP은 **단독으로 압축이 풀리는 정상 .zip** 이며 분할 조각(.z01/.part1)이 아닙니다. 업로드 한도(64 MiB) 때문에 파일을 5개 ZIP으로 나눠 담았을 뿐, 다섯 ZIP을 모두 같은 폴더에 풀면 배포본 123개 파일과 100% 동일해집니다.
 > 기존 서버의 **`api/config.php`**(DB 비밀번호·관리자 해시 등 서버 설정)는 ZIP에 들어 있지 않으므로 덮어쓰기로 지워지지 않습니다. 기존 문의 훅(`api/inquiry.php`, `admin/`)과 같은 구조입니다.
+
+## v3.0 최종 델타 안내 (2026-12-29 17:45 — **part1of5-core.zip 하나만** 덮어쓰기 · BIOSTEEL® 공식 고정 워드마크 로고 반영)
+
+- **바뀐 ZIP은 `part1of5-core.zip` 하나입니다.** 사용자가 2026-12-29 「바이오스틸 이걸로 고정 기억해줘 수정들하고」로 확정한 **BIOSTEEL® 공식 워드마크 로고(딥 레드 #B01F24)** 를 사이트 헤더·푸터에 반영했습니다.
+- **공식 로고 이미지**: 사용자 원본 JPEG(`KakaoTalk_20261229_171137771-…jpg`)에서 흰 배경을 색-알파(color-to-alpha) 방식으로 제거한 **투명 PNG 1248×211** — `assets/img/logo-biosteel-official.png` (35,506 B). 안티앨리어싱 경계에 흰 테두리(white halo) 0.
+- **반영 위치**:
+  - **헤더**: 보현채우미(주) 공식 CI(`ci-bohyun-chaeumi-official.jpg`, 그대로 유지) + 구분선 + **BIOSTEEL® 워드마크 이미지** + `보현채우미(주)` 소제목 — 기존 텍스트 `BIOSTEEL` 자리를 교체. 모바일(≤760px)에서도 워드마크가 보이도록 표시(화면폭별 크기 조정).
+  - **푸터**: 보현채우미(주) 공식 CI 판 + 구분선 + **BIOSTEEL® 워드마크 이미지** — 기존 텍스트 `BIOSTEEL` 자리를 교체.
+  - **JSON-LD** `Organization.brand.logo` → `https://bio-steel.kr/assets/img/logo-biosteel-official.png`.
+  - **CSS** `assets/css/style.css` 끝에 `.brand-wordmark` · `.f-wordmark` 크기/화면폭별(≤1120 / ≤760 / ≤420 / ≤380 / ≤340px) 규칙 추가.
+- **유지된 것**: 보현채우미(주) 공식 CI 그대로 · v2.7 외부 재생 바(네이티브 `controls` 0) · v2.8 CC 기본값(단일 자막) · v2.9 새 8K 포스터 16장 · MP4 16편·자막·JS 그대로 — **`part2of5`~`part5of5` 바이트 동일**.
+- **바뀐 파일 (part1 107개 중 3개 + 신규 1)**: `index.html` · `assets/css/style.css` · **신규 `assets/img/logo-biosteel-official.png`**. 나머지 103개는 바이트 동일.
+- **검증 (Playwright 1440×900 · 390×844 · KO/EN)**: 가로 넘침 0 · 로고 이미지 정상 로드(헤더 142×24 · 모바일 89×15 · 푸터 130×22) · 콘솔/페이지 오류 0 · 이미지 깨짐 0 · 너비 스캔 320~1920px 전 탭 0건. 헤더/푸터 스크린샷 `work/logo-update-2026-12-29/shots/biosteel_*`. `qa/qa.py` · `qa_videobar.py` · `qa_miniapp.py` 전부 통과. 미니앱 `d9699c6d-2624-492f-b150-b9e98a0beff3` 갱신 완료.
+
+| # | ZIP | 크기 | SHA256 | 상태 |
+|---|---|---|---|---|
+| 01 | `biosteel-web-v2-2026-12-28-part1of5-core.zip` | **41,988,076 B (40.04 MiB)** | `363600d606f66473146ce782efcd7c81ca21d9a9fada2ae8dbf27a393ce96614` | **이번에 교체 (v3.0)** · **107개 파일** |
+| 02 | `biosteel-web-v2-2026-12-28-part2of5-video.zip` | 56,629,435 B (54.01 MiB) | `3a76b033de8040f87993c6b18eb59df8b3b5f572ea861457b28f4949185edf7f` | 변경 없음 |
+| 03 | `biosteel-web-v2-2026-12-28-part3of5-video.zip` | 55,791,490 B (53.21 MiB) | `ce58410a3de6a57e4fe1678fdee6a7e9e716401868fd731fcd1cdd75aaad0d0e` | 변경 없음 |
+| 04 | `biosteel-web-v2-2026-12-28-part4of5-video.zip` | 56,240,668 B (53.64 MiB) | `193bcbab2a76c7841c93e0638301f888c1d66cf1b6cb5005aef6e97627b37d33` | 변경 없음 |
+| 05 | `biosteel-web-v2-2026-12-28-part5of5-video.zip` | 36,611,237 B (34.92 MiB) | `dc791734872d742c852ca739254f56d4c8059ea6ab415274b1ef97ad222c1501` | 변경 없음 |
+
+→ `/www`에 위 **`part1of5-core.zip` 하나만** 받아 기존 파일 위에 그대로 압축 해제(덮어쓰기)하시면 끝입니다. (`api/config.php`는 ZIP에 없어 지워지지 않습니다. 파일명이 같아 브라우저 캐시가 남으면 Ctrl+F5 한 번.)
 
 ## v2.9 최종 델타 안내 (2026-12-29 16:40 — **part1of5-core.zip 하나만** 덮어쓰기 · 전 영상 스타트 배경(포스터) 개별 교체)
 
