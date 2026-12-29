@@ -6,12 +6,36 @@
 ## 다운로드 방법 (김도원 과장님용 — 2단계면 끝)
 
 1. 아래 **v2026.12.28-v2 ZIP 5개를 모두** 내려받아 **`/www` 폴더 안에 그대로 압축 해제**합니다.
-   **(이미 v2.7까지 올리셨다면, v2.8에서 바뀐 `part1of5-core.zip` 하나만 다시 받아 덮어쓰면 됩니다 — 아래 'v2.8 최종 델타 안내' 참고. 아직 v2.6 이전이라면 `part2of5-video.zip` · `part3of5-video.zip`도 함께 올려 주세요.)**
+   **(이미 v2.8까지 올리셨다면, v2.9에서 바뀐 `part1of5-core.zip` 하나만 다시 받아 덮어쓰면 됩니다 — 아래 'v2.9 최종 델타 안내' 참고. 아직 v2.6 이전이라면 `part2of5-video.zip` · `part3of5-video.zip`도 함께 올려 주세요.)**
    (각 ZIP은 사이트 루트 기준 상대 경로 — `index.html`, `assets/…` — 로 풀립니다. 다섯 ZIP을 모두 같은 폴더에 풀면 `/www`가 곧바로 사이트 루트가 됩니다.)
 2. 압축을 푼 뒤 `https://bio-steel.kr` 에서 7탭(KO/EN)과 문의 폼을 확인합니다.
 
-> 각 ZIP은 **단독으로 압축이 풀리는 정상 .zip** 이며 분할 조각(.z01/.part1)이 아닙니다. 업로드 한도(64 MiB) 때문에 파일을 5개 ZIP으로 나눠 담았을 뿐, 다섯 ZIP을 모두 같은 폴더에 풀면 배포본 112개 파일과 100% 동일해집니다.
+> 각 ZIP은 **단독으로 압축이 풀리는 정상 .zip** 이며 분할 조각(.z01/.part1)이 아닙니다. 업로드 한도(64 MiB) 때문에 파일을 5개 ZIP으로 나눠 담았을 뿐, 다섯 ZIP을 모두 같은 폴더에 풀면 배포본 122개 파일과 100% 동일해집니다.
 > 기존 서버의 **`api/config.php`**(DB 비밀번호·관리자 해시 등 서버 설정)는 ZIP에 들어 있지 않으므로 덮어쓰기로 지워지지 않습니다. 기존 문의 훅(`api/inquiry.php`, `admin/`)과 같은 구조입니다.
+
+## v2.9 최종 델타 안내 (2026-12-29 16:40 — **part1of5-core.zip 하나만** 덮어쓰기 · 전 영상 스타트 배경(포스터) 개별 교체)
+
+- **바뀐 ZIP은 `part1of5-core.zip` 하나입니다.** 사용자 신고 「파머·스틸 영상 스타트 배경화면이 ... 너무 써서 많이 보니깐 본거 또보는 느낌이야 · 영상 스타트 배경화면을 각각 내용에 맞게 다르게 만들어줘」에 따라, **바이오스틸 16편 영상의 스타트 배경(포스터)을 영상마다 내용에 맞는 서로 다른 16:9 실사 사진**으로 전부 바꿨습니다.
+- **무엇이 문제였나**: ① `promo-poster.jpg` **1장이 기업 홍보영상 4개 국어(한·영·스·중) + 인트로 스플래시에 5번 중복** ② 탐사 보고서·사례편·원리편·오일편·LCC 가이드가 전부 「흰 바탕 + 큰 글씨 카드」 5장으로 서로 비슷 ③ 제품 7편은 제품 사진(`lineup-*.jpg` 1600×1200 4:3 · `product-taljisin-*.jpg` · `sechacin-application.jpg`)을 그대로 포스터로 재사용.
+- **새 포스터 16장 (글자·로고·배지 없음 · 8K 마스터 7680×4320 → 웹용 1920×1080 JPEG q84)**:
+  - 기업 홍보영상 4개 국어가 **언어별 4장**: KO `promo-poster.jpg`(해 뜨는 철강 공장 코일) · EN `promo-poster-en.jpg`(거대 강철 코일 클로즈업) · ES `promo-poster-es.jpg`(노을 항만 · 배에 선적하는 코일) · ZH `promo-poster-zh.jpg`(로봇 암 · 붉게 달군 강판 라인).
+  - 탐사 보고서 `poster-degreasing-truth-docu.jpg`(김이 오르는 탈지조 · 노란 안전선 · 어두운 공장) · 사례편 `poster-degrease-steel-cases.jpg`(자동 코일 세척 라인) · 원리편 `poster-degrease-steel-principle.jpg`(유화 캡슐 매크로) · 오일편 `poster-degrease-oil-rejection.jpg`(기름층이 분리된 유리 실린더) · LCC 가이드 `poster-lcc-guide-ko.jpg`(햇살 드는 임원 회의실 · 공장 전경).
+  - 제품 7편은 각각 새 전용 포스터: `poster-prod-gang.jpg`(물세척 중인 강철 코일) · `poster-prod-alumin.jpg`(알루미늄 정밀 부품) · `poster-prod-soil.jpg`(오염 토양 ↔ 복원 토양 단면) · `poster-prod-descaler.jpg`(깨끗해진 열교환기 튜브) · `poster-prod-boiler.jpg`(보일러실) · `poster-prod-cooling.jpg`(햇살 속 냉각탑 수증기) · `poster-prod-sechacin.jpg`(세차장을 나오는 차량).
+- **바뀐 파일 (part1 106개 중 17개)**: `index.html`(`poster=""` **17곳** — 홍보 EN/ES/ZH 3 + 제품 7편 × 2곳 = 14 — 의 경로 + `VideoObject` thumbnailUrl 7곳) · 교체 6장(`promo-poster.jpg` · `poster-degreasing-truth-docu.jpg` · `poster-degrease-steel-cases.jpg` · `poster-degrease-steel-principle.jpg` · `poster-degrease-oil-rejection.jpg` · `poster-lcc-guide-ko.jpg`) · **신규 10장**(`promo-poster-en/es/zh.jpg` 3 · `poster-prod-*.jpg` 7). 그 밖에 `build.py`(ZIP 미포함)의 `apply_poster_map()` · `video_jsonld()` 만 수정.
+- **안 바뀐 것**: MP4 16편·자막·CSS·JS(`app.js`·`i18n.js`·`lcc-v2.js`)·제품 사진(`lineup-*.jpg`·`product-taljisin-*.jpg`·`sechacin-*.jpg`)·`poster-degrease-*` 외 이미지 전부 **바이트 동일** · v2.7 외부 재생 바 · v2.8 CC 기본값 그대로. **`part2of5`~`part5of5` 바이트까지 동일 — 다시 받지 않아도 됩니다.**
+
+| # | ZIP | 크기 | SHA256 | 상태 |
+|---|---|---|---|---|
+| 01 | `biosteel-web-v2-2026-12-28-part1of5-core.zip` | **41,952,214 B (40.01 MiB)** | `09d9195cb4f39dd712dbd7862ba9860c19a5e9a2eec704f9de0386c6bc24c67a` | **이번에 교체 (v2.9)** · **106개 파일** |
+| 02 | `biosteel-web-v2-2026-12-28-part2of5-video.zip` | 56,629,435 B (54.01 MiB) | `3a76b033de8040f87993c6b18eb59df8b3b5f572ea861457b28f4949185edf7f` | 변경 없음 |
+| 03 | `biosteel-web-v2-2026-12-28-part3of5-video.zip` | 55,791,490 B (53.21 MiB) | `ce58410a3de6a57e4fe1678fdee6a7e9e716401868fd731fcd1cdd75aaad0d0e` | 변경 없음 |
+| 04 | `biosteel-web-v2-2026-12-28-part4of5-video.zip` | 56,240,668 B (53.64 MiB) | `193bcbab2a76c7841c93e0638301f888c1d66cf1b6cb5005aef6e97627b37d33` | 변경 없음 |
+| 05 | `biosteel-web-v2-2026-12-28-part5of5-video.zip` | 36,611,237 B (34.92 MiB) | `dc791734872d742c852ca739254f56d4c8059ea6ab415274b1ef97ad222c1501` | 변경 없음 |
+
+→ `/www`에 위 **`part1of5-core.zip` 하나만** 받아 기존 파일 위에 그대로 압축 해제(덮어쓰기)하시면 끝입니다. (`api/config.php`는 ZIP에 없어 지워지지 않습니다. 브라우저 캐시가 남으면 Ctrl+F5 한 번. 새 포스터 파일명은 같으므로(`promo-poster.jpg`, `poster-*.jpg`) 서버 덮어쓰기만으로 바로 바뀝니다.)
+
+- **검증 (Playwright · 로컬 HTTP 서버 · 1440×950 · 7탭)**: 바이오스틸 16편 포스터 **16/16 디코드(1920×1080)** · 영상별 포스터 중복 **0** · 기업 홍보영상 4개 국어가 한 장을 공유하던 것 **0**(언어별 4장) · 보이는 이미지 깨짐 0 · 콘솔 오류 0 · 페이지 오류 0 · HTTP 4xx/5xx 0 → `work/poster-audit-2026-12-29/poster-qa-report.json`. 정적: `index.html`의 `poster=""` 27곳 중 16개 포스터 전부 실재 · **중복 MD5 0** · 교차 브랜드 0.
+- **미리보기**: 전/후 콘택트 시트 `work/poster-audit-2026-12-29/bs_posters_before.jpg` · `bs_posters_after.jpg`. 8K 마스터 `work/poster-masters-2026-12-29/masters/biosteel/`.
 
 ## v2.8 최종 델타 안내 (2026-12-29 15:40 — **part1of5-core.zip 하나만** 덮어쓰기 · 자막 이중 표시(CC 강제 켜짐) 수정)
 
