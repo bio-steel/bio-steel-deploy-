@@ -6,14 +6,56 @@
 ## 다운로드 방법 (김도원 과장님용 — 2단계면 끝)
 
 1. 아래 **v2026.12.28-v2 ZIP 7개(`part1of7`~`part7of7`)를 모두** 내려받아 **`/www` 폴더 안에 그대로 압축 해제**합니다.
-   **(v4.0은 파일이 150개 · 398.7 MiB로 커져 ZIP이 5개 → 7개로 늘었습니다. 예전 `part1of5`~`part5of5` 5개는 교체·삭제되었으니 반드시 아래 7개를 모두 받아 주세요.)**
+   **(v4.1(2026-12-29 저녁): 02 기술·연구 v3 영상(22.24 MiB) 교체로 파일 150개 · 406.38 MiB — ZIP 7개(`part1of7`~`part7of7`)는 v4.0과 파일명이 같지만 내용이 7개 모두 바뀌었습니다. 반드시 아래 **v4.1 최종 안내**의 7개를 새로 받아 주세요. 예전 `part1of5`~`part5of5` 5개는 v4.0에서 삭제되었습니다.)**
    (각 ZIP은 사이트 루트 기준 상대 경로 — `index.html`, `assets/…` — 로 풀립니다. 일곱 ZIP을 모두 같은 폴더에 풀면 `/www`가 곧바로 사이트 루트가 됩니다.)
 2. 압축을 푼 뒤 `https://bio-steel.kr` 에서 **6탭**(KO/EN)과 문의 폼을 확인합니다.
 
 > 각 ZIP은 **단독으로 압축이 풀리는 정상 .zip** 이며 분할 조각(.z01/.part1)이 아닙니다. 업로드 한도(64 MiB) 때문에 파일을 7개 ZIP으로 나눠 담았을 뿐, 일곱 ZIP을 모두 같은 폴더에 풀면 배포본 150개 파일과 100% 동일해집니다.
 > 기존 서버의 **`api/config.php`**(DB 비밀번호·관리자 해시 등 서버 설정)는 ZIP에 들어 있지 않으므로 덮어쓰기로 지워지지 않습니다. 기존 문의 훅(`api/inquiry.php`, `admin/`)과 같은 구조입니다.
 
+## v4.1 최종 안내 (2026-12-29 저녁 — **02 기술·연구 v3 영상 교체** · **ZIP 7개(`part1of7`~`part7of7`) 전부 새로 받기** · 파일명은 v4.0과 동일)
+
+사용자 승인 `👍 이대로 bio-steel.kr 02탭 + GitHub 교체 (추천!)`에 따라 **`02 기술·연구` 핵심 영상**을 **v2 → v3**로 교체했습니다. v4.0 ZIP과 **파일명은 같지만 7개 모두 내용이 바뀌었으니** `/www`에 7개를 모두 새로 받아 그대로 덮어쓰기(압축 해제)해 주세요.
+
+### 1) 바뀐 파일 — 배포 대상 150개 중 **딱 2개**
+| 파일 | v2 (이전) | v3 (교체) |
+|---|---|---|
+| `assets/video/tech-research-ko.mp4` | 15,309,055 B (14.60 MiB) · 2:28.87 · SHA256 `be14facd…9ac2c` | **23,322,306 B (22.24 MiB)** · **2:29.03 (149.033초 · 4,471프레임 · 1280×720 30fps · H.264 High · AAC 48kHz)** · SHA256 **`462af301299bcac290e94ed9bd771b2899a2ae81c8d5d3b0399d1a8b816f6251`** |
+| `assets/video/tech-research-ko.vtt` | 2,635 B · 36큐 1줄 · 마지막 큐 `환경의 약속 · 보현채우미` | **2,631 B** · 36큐 1줄(최대 24자) · **마지막 큐 `바이오스틸 · bio-steel.kr`** · SHA256 **`8e27a4b2c839d541acf99cc5594693d96e1bef08ba642c29687cf69057993191`** |
+
+- **나머지 148개 파일은 v4.0과 바이트 동일** — `index.html` · `style.css` · `app.js` · `i18n.js` · 이미지 · PDF 5종 · 다른 영상 15편 모두 그대로입니다. `index.html` · JSON-LD `VideoObject` 의 길이 표기(`PT2M29S` · `2분 29초`)는 v2·v3 모두 2:29라 **HTML 수정 없음**.
+
+### 2) v3 영상에서 달라진 점 (사용자 지시 3건 100% 반영)
+- **AI 같은 사람 컷 0컷**: v2의 AI 생성 인물·연구원·작업자 배경 이미지 8장 전부 사용 중단 → 실제 촬영 원본(세척조 액면·교반 비커·3비커 실험 등) + 모션 그래픽으로 교체 (얼굴·손·AI 인물 0).
+- **자료화면 정지 컷 → 생동감 있는 모션 그래픽**: 콜로이드 미셀화 연속 애니메이션(수집→미셀 고리→상승→오일층 합류→강판 기름막 감소) · 나노 뷰포트 · 온도 게이지(20→78℃ / 78→30.5℃) · 8시간 주기 다이얼 · 수치 카운트업 · 오일 리젝션 탱크 · 단계별 스태거 등장. 실험 ①·②(`#28` 3비커 · `#18` 오일-수)는 **원인 → 실험 → 결과 → 결론** 4단 구성 유지.
+- **깔끔한 BIOSTEEL® 단독 엔딩**: `보현채우미` · `환경의 약속 CIRCLE 100%` · CI 로고 제거 → 화이트 플레이트 + 공식 딥 레드 **BIOSTEEL®** 워드마크 + "탈지의 기준을 바꿉니다." + `bio-steel.kr` (마지막 내레이션도 "바이오스틸."로 교체, 본편 S19 하단 법적 고지는 유지).
+- 음량 **−14.5 LUFS** · True Peak −2.1 dBFS · 자막 36큐 전부 1줄 · 번인 자막 0 · 금지어(`보현채우미`·`환경의 약속`·`CIRCLE 100` 포함) 0건.
+
+### 3) ZIP 7개 재배치 (v3 영상이 +7.64 MiB 커져 60 MiB 한도 때문에 파트 구성을 다시 배분 · **이름·개수 그대로 `part1of7`~`part7of7`**)
+| # | ZIP | 크기 | SHA256 | 담은 것 |
+|---|---|---|---|---|
+| 01 | `biosteel-web-v2-2026-12-28-part1of7-core.zip` | **58,990,591 B (56.26 MiB)** | `fdb9b96d0e8da2b50b003f679c04c57397b4d469ab629ae185e977b71296c331` | 127개 — index.html·css·js·images(raw 8K 포함)·api/admin/sql·robots/sitemap·SEO 확인파일·**vtt 자막(tech-research-ko.vtt 포함)**·`biosteel-promo-web.mp4`·제안서 PDF |
+| 02 | `biosteel-web-v2-2026-12-28-part2of7-catalog.zip` | **60,667,420 B (57.86 MiB)** | `19ba698f854022a8a14b4535112f50072464db867b250d1d754df6a377e3a6d0` | 3개 — `세차신_카탈로그_2026-12-29.pdf` · `biosteel-promo-es.mp4` · 공정리스크 설명서 PDF |
+| 03 | `biosteel-web-v2-2026-12-28-part3of7-video.zip` | **58,461,035 B (55.75 MiB)** | `27a4ea8eec54e3392e7763c958c26a3a8f3e07d7b70515551d112e058565c147` | 3개 — `degreasing-truth-docu.mp4` · `biosteel-promo-web-v2.mp4` · `biosteel-promo-en.mp4` |
+| 04 | `biosteel-web-v2-2026-12-28-part4of7-video.zip` | **61,140,397 B (58.31 MiB)** | `2a250317e761271c355b26e3e0eb8f3ca5bac8eb585d60511c64b7c80861b28e` | 2개 — `field-evidence-v2-ko.mp4` · `degrease-steel-principle.mp4` |
+| 05 | `biosteel-web-v2-2026-12-28-part5of7-video.zip` | **57,389,942 B (54.73 MiB)** | `7da0159c41a402abbc8982fa8b847eed87fef03b3ddfc94642d743bf378539d4` | 2개 — `field-evidence-v2-en.mp4` · **`tech-research-ko.mp4` (v3)** |
+| 06 | `biosteel-web-v2-2026-12-28-part6of7-video.zip` | **57,946,390 B (55.26 MiB)** | `b3f20bc42803250c61dee4b1a636ef822c3a6f8cc783a46fa24ceb62b6f72401` | 3개 — `degrease-steel-cases.mp4` · `degrease-oil-rejection.mp4` · `세차신_기술백서_2026-12-29.pdf` |
+| 07 | `biosteel-web-v2-2026-12-28-part7of7-video.zip` | **60,677,654 B (57.87 MiB)** | `06d37f7eaecf073ec9a9b6743d07cde52d960728c270dae4d764c217b7f78aa6` | 10개 — `biosteel-promo-zh.mp4` · `lcc-guide-ko.mp4` · `prod-*.mp4` 7편 · TALJICIN-강 TDS 최종 수정본 PDF |
+
+→ **7개 ZIP을 모두 `/www`에 그대로 덮어쓰기(압축 해제)하면 끝**입니다(`api/config.php`는 ZIP에 없어 기존 서버 설정 보존). 영상·자막 파일명이 같아 브라우저 캐시가 남으면 **Ctrl+F5** 한 번. 7개 ZIP 합계 **396.04 MiB** · 최대 58.31 MiB(≤ 60 MiB 한도, 최소 여유 1.69 MiB) · 파일 수 150개 · 총 **426,116,226 B (406.38 MiB)**.
+
+### 4) 검증 (2026-12-29)
+- **ZIP 7개**: `zipfile.testzip()` OK · 각 엔트리 SHA256 = `website-v2` 원본 일치 · 7개를 한 폴더에 풀면 **150개 파일 · 426,116,226 B**가 배포본과 **해시 100% 일치**(누락·중복·찌꺼기 0) · 모든 ZIP ≤ 60 MiB
+- **GitHub 릴리즈 `v2026.12.28-v2`**: 자산 7개 전부 v4.1로 교체(이전 `part*of7` 자산 잔존 0) · **비로그인 HTTP 200** · 익명 다운로드 SHA256 = 로컬 SHA256 일치
+- **Playwright `qa_videobar.py`** (1440×900 · 1280×720 · 1024×768 · 390×844 + 미니앱 390×844): 18 players 전부 **failures=0** · 재생 바 겹침 **0px** · 네이티브 `controls` 0 · 콘솔 오류 **0** → `qa/qa-videobar-report.json`
+- **02 기술·연구 v3 집중 검증**: `tech-research-ko.mp4` 로드 **duration 149.033초(0:00 / 2:29)** · 1280×720 · `contain` · **CC default ON(showing, 36큐 전부 1줄)** · t=145.9s 활성 큐 **`바이오스틸 · bio-steel.kr`** · 재생 정상(`paused:false`) · 재생 바 겹침 0px · 콘솔 오류 0 → `qa/qa-techres-v3-report.json` · 스크린샷 `screenshots/02_기술연구_v3_엔딩_자막바이오스틸.png` · `screenshots/02_기술연구_v3_카드_엔딩프레임.png`
+- `qa_v6.py` PC 1440 KO / 모바일 390 6탭 전수 **PASS fails 0** · `qa_miniapp.py` 통과 (콘솔 오류 0 · 깨진 이미지 0 · 가로 넘침 0)
+- **미니앱 `d9699c6d-2624-492f-b150-b9e98a0beff3` 갱신**: 56파일 · 19.13 MB · `tech-research-ko.m4a` **616,251 B · 149.03초 (v3 음성)** · 6탭 전환·버튼 내비·산출기·문의 핸드오프 통과
+- `package-report.json`(v4.1) 갱신, 이전 v4.0 표는 `package-report-v40.json` 에 보관
+
 ## v4.0 최종 안내 (2026-12-29 — **6탭 다이어트 + 05 현장 실증 v2 + PDF 5종 + 세차신 선박·항공·중장비 + 02 기술·연구 v2 영상** · **ZIP 7개 전부 새로 받기**)
+
+> ⚠️ 이하는 v4.0 시점의 이력입니다 — **최신 ZIP 표·SHA256 은 위 「v4.1 최종 안내」를 보세요.**
 
 사용자가 확정한 「홈피 다이어트」 설계를 그대로 반영했습니다 — **중복 0 · 빈 번호 0의 `01~06` 6탭**으로 재정렬하고, `05 현장 실증 v2` 플래그십 다큐·11행 비교표·12주 파일럿, `02 기술·연구` 콜로이드 미셀화·안전·법적 지원, `03 경제성` 6대 경영가치 워터폴, `06 FAQ·문의` 공식 PDF 5종을 넣었습니다.
 
