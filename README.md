@@ -6,20 +6,219 @@
 ## 다운로드 방법 (김도원 과장님용 — 2단계면 끝)
 
 1. 아래 **v2026.12.28-v2 ZIP 5개를 모두** 내려받아 **`/www` 폴더 안에 그대로 압축 해제**합니다.
+   **(이미 v2.7까지 올리셨다면, v2.8에서 바뀐 `part1of5-core.zip` 하나만 다시 받아 덮어쓰면 됩니다 — 아래 'v2.8 최종 델타 안내' 참고. 아직 v2.6 이전이라면 `part2of5-video.zip` · `part3of5-video.zip`도 함께 올려 주세요.)**
    (각 ZIP은 사이트 루트 기준 상대 경로 — `index.html`, `assets/…` — 로 풀립니다. 다섯 ZIP을 모두 같은 폴더에 풀면 `/www`가 곧바로 사이트 루트가 됩니다.)
 2. 압축을 푼 뒤 `https://bio-steel.kr` 에서 7탭(KO/EN)과 문의 폼을 확인합니다.
 
-> 각 ZIP은 **단독으로 압축이 풀리는 정상 .zip** 이며 분할 조각(.z01/.part1)이 아닙니다. 업로드 한도(64 MiB) 때문에 파일을 5개 ZIP으로 나눠 담았을 뿐, 다섯 ZIP을 모두 같은 폴더에 풀면 배포본 107개 파일과 100% 동일해집니다.
+> 각 ZIP은 **단독으로 압축이 풀리는 정상 .zip** 이며 분할 조각(.z01/.part1)이 아닙니다. 업로드 한도(64 MiB) 때문에 파일을 5개 ZIP으로 나눠 담았을 뿐, 다섯 ZIP을 모두 같은 폴더에 풀면 배포본 112개 파일과 100% 동일해집니다.
 > 기존 서버의 **`api/config.php`**(DB 비밀번호·관리자 해시 등 서버 설정)는 ZIP에 들어 있지 않으므로 덮어쓰기로 지워지지 않습니다. 기존 문의 훅(`api/inquiry.php`, `admin/`)과 같은 구조입니다.
 
-## 릴리즈 v2026.12.28-v2 (2026-12-28 20:20, **v2.2 갱신 — 01 홍보관 첫 섹션 `1] 탐사 보고서 「세척조의 진실」` 삽입 + 5개 ZIP**) — 바이오스틸 v2 최종본
+## v2.8 최종 델타 안내 (2026-12-29 15:40 — **part1of5-core.zip 하나만** 덮어쓰기 · 자막 이중 표시(CC 강제 켜짐) 수정)
+
+- **바뀐 ZIP은 `part1of5-core.zip` 하나입니다.** 2026-12-29 1차 외부 재생 바(v2.7)의 `initVideoPlayers()` 가 WebVTT `<track>` 이 있는 영상에 `ccTrack.mode = "showing"` 을 강제로 걸어, 영상에 이미 새겨진(번인) 자막 위에 WebVTT 자막이 겹쳐 **자막이 두 줄로 보이던 문제**를 고쳤습니다 (사용자 신고: 「파머·스틸 홈피 영상 모두 체크 자막이 하나만 나와야지」).
+- **수정 내용 (`assets/js/app.js` · `index.html`)**:
+  - 강제 `showing` 삭제 — `.vtt` 캡션 트랙만 사용, **한 번에 한 트랙만 `showing`**(나머지는 `disabled`). CC 기본값은 **OFF** 이고, `<track default>` 가 붙은 영상(또는 `data-cc-default="on"`)만 기본 ON 입니다.
+  - **번인 자막이 없는 영상 2편 → CC 기본 ON (한국어 자막 1줄)**: ① `1] 탐사 보고서 「세척조의 진실」` — `degreasing-truth-docu.vtt` **신규**(WebVTT 61큐 · 기존 `.srt` 를 WebVTT로 변환, `<track default>` 로 연결 · `.srt` 내려받기 링크는 그대로) ② `04 경제성·산출기 가이드` — `lcc-guide-ko.vtt` 67큐 그대로 `default`.
+  - **번인 자막이 있는 기업 홍보영상 4개 국어**(`biosteel-promo-web-v2.mp4` · `-en` · `-es` · `-zh`) → CC 기본 OFF · 해당 `<track>` 은 `.srt`(내려받기·유튜브용)라 브라우저 캡션 트랙으로 쓰지 않고 CC 버튼을 띄우지 않습니다 → **화면에는 번인 자막 1줄만**.
+  - CC 버튼을 누르면 OFF ↔ ON (트랙 1개 영상은 단순 토글), `aria-pressed`·`aria-label`(자막 켜기/끄기 · KO/EN) 동기화. `loadedmetadata`·`play` 때도 상태를 다시 고정.
+- **바뀐 파일 (part1 96개 중 3개)**: `index.html` (탐사 보고서 `<track>` → `degreasing-truth-docu.vtt` `default` · CC 버튼 2개 상태) · `assets/js/app.js` (CC 로직) · **신규 `assets/video/degreasing-truth-docu.vtt`** (5,955 B · 61큐). 나머지 93개 + part2~5의 mp4 16개 = **바이트 동일**.
+- `part2of5-video.zip` · `part3of5-video.zip` · `part4of5-video.zip` · `part5of5-video.zip` 는 **바이트까지 동일 — 다시 받지 않아도 됩니다.**
+
+| # | ZIP | 크기 | SHA256 | 상태 |
+|---|---|---|---|---|
+| 01 | `biosteel-web-v2-2026-12-28-part1of5-core.zip` | **37,080,014 B (35.36 MiB)** | `0ec17113265204eb488a01ef70e988e1e87227265ce966a2592f25ffb2bc452d` | **이번에 교체 (v2.8)** · **96개 파일** |
+| 02 | `biosteel-web-v2-2026-12-28-part2of5-video.zip` | 56,629,435 B (54.01 MiB) | `3a76b033de8040f87993c6b18eb59df8b3b5f572ea861457b28f4949185edf7f` | 변경 없음 |
+| 03 | `biosteel-web-v2-2026-12-28-part3of5-video.zip` | 55,791,490 B (53.21 MiB) | `ce58410a3de6a57e4fe1678fdee6a7e9e716401868fd731fcd1cdd75aaad0d0e` | 변경 없음 |
+| 04 | `biosteel-web-v2-2026-12-28-part4of5-video.zip` | 56,240,668 B (53.64 MiB) | `193bcbab2a76c7841c93e0638301f888c1d66cf1b6cb5005aef6e97627b37d33` | 변경 없음 |
+| 05 | `biosteel-web-v2-2026-12-28-part5of5-video.zip` | 36,611,237 B (34.92 MiB) | `dc791734872d742c852ca739254f56d4c8059ea6ab415274b1ef97ad222c1501` | 변경 없음 |
+
+→ `/www`에 위 **`part1of5-core.zip` 하나만** 받아 기존 파일 위에 그대로 압축 해제(덮어쓰기)하시면 끝입니다. (`api/config.php`는 ZIP에 없어 지워지지 않습니다.)
+
+- **확인 1 — 01 홍보관 「1] 탐사 보고서 「세척조의 진실」」**: 재생하면 아래에 **한국어 자막 한 줄**만 보입니다(CC 버튼 켜진 상태). 자막이 두 겹으로 보이면 브라우저 캐시입니다 — Ctrl+F5.
+- **확인 2 — 01 홍보관 기업 홍보영상 4개 국어(KO·EN·ES·ZH)**: 영상에 새겨진 자막 **한 줄**만 보이고, CC 버튼은 표시되지 않습니다.
+- **확인 3 — 04 경제성·산출기 가이드 영상**: 한국어 자막 **한 줄** · CC 버튼 켜진 상태.
+- **검증 (Playwright · 로컬 HTTP 서버 · 1440×950)** — `work/cc-audit-2026-12-29/verify_cc.py` → `cc-report-bs.json`:
+  - 26개 플레이어 전수: 네이티브 `<video controls>` **0** · `.vp-bar` 겹침 **0px** · 콘솔 오류 **0** · 페이지 오류 **0**.
+  - `degreasing-truth-docu`: `ko showing` · 61큐 · 자막 구간 중간(1:15 · 2:38 · 3:53)에서 **activeCues 1** → 1줄 · CC `aria-pressed="true"` · 클릭 시 OFF↔ON.
+  - `lcc-guide-ko`: `ko showing` · 67큐 · 중간(1:06 · 2:29 · 3:27) **activeCues 1** · CC `aria-pressed="true"` · 클릭 시 OFF↔ON.
+  - `biosteel-promo-web-v2` · `-en` · `-es` · `-zh`: CC 버튼 없음 · 트랙 `disabled` · activeCues 0 → **번인 자막 1줄만**.
+  - 나머지 19개 플레이어(현장 실증 3편·제품 솔루션 7편 × 탭)는 캡션 트랙 없음 · CC 버튼 없음.
+  - 스크린샷: `work/cc-audit-2026-12-29/shots/bs_00_degreasing-truth-docu.png` · `bs_15_lcc-guide-ko.png` · `bs_01_biosteel-promo-web-v2.png` 등.
+- **미니앱**: `d9699c6d-2624-492f-b150-b9e98a0beff3` 갱신 완료 (47파일 · 14.37 MB · 새 `app.js` 인라인 · `<track>` 0 · CC 버튼 2개 숨김 · 콘솔 오류 0).
+- **GitHub 릴리즈 `v2026.12.28-v2` 자산**: `part1of5-core.zip` digest = 로컬 SHA256 `0ec17113…2bc452d` 일치 · 비로그인 `curl -sIL` **HTTP 200** · Content-Length 37,080,014 · 익명 다운로드 SHA256 일치 · `zipfile.testzip()` OK · 엔트리 96개.
+
+## v2.7 최종 델타 안내 (2026-12-29 12:20 — **part1of5-core.zip 하나만** 덮어쓰기 · 전 영상 외부 재생 바)
+
+- **바뀐 ZIP은 `part1of5-core.zip` 하나입니다.** 전 영상의 재생 바를 영상 «바로 아래» 별도 행으로 옮겨, 크롬/엣지의 회색 재생 바가 포스터·영상 하단 글씨를 가리던 문제를 없앴습니다 (HTML/CSS/JS 3개 파일만 변경 · mp4 0건 변경).
+- `part2of5-video.zip` · `part3of5-video.zip`(v2.6 12-29 실증 영상 3편 리마스터 그대로) · `part4of5` · `part5of5` 는 **바이트까지 동일 — 다시 받지 않아도 됩니다.**
+
+| # | ZIP | 크기 | SHA256 | 상태 |
+|---|---|---|---|---|
+| 01 | `biosteel-web-v2-2026-12-28-part1of5-core.zip` | **37,076,798 B (35.36 MiB)** | `e267f85ecca2c25b982792f631e170cbcdaf32cd19486051d79d92ae1ba93daf` | **이번에 교체 (v2.7)** |
+| 02 | `biosteel-web-v2-2026-12-28-part2of5-video.zip` | 56,629,435 B (54.01 MiB) | `3a76b033de8040f87993c6b18eb59df8b3b5f572ea861457b28f4949185edf7f` | 변경 없음 (v2.6) |
+| 03 | `biosteel-web-v2-2026-12-28-part3of5-video.zip` | 55,791,490 B (53.21 MiB) | `ce58410a3de6a57e4fe1678fdee6a7e9e716401868fd731fcd1cdd75aaad0d0e` | 변경 없음 (v2.6) |
+| 04 | `biosteel-web-v2-2026-12-28-part4of5-video.zip` | 56,240,668 B (53.64 MiB) | `193bcbab2a76c7841c93e0638301f888c1d66cf1b6cb5005aef6e97627b37d33` | 변경 없음 |
+| 05 | `biosteel-web-v2-2026-12-28-part5of5-video.zip` | 36,611,237 B (34.92 MiB) | `dc791734872d742c852ca739254f56d4c8059ea6ab415274b1ef97ad222c1501` | 변경 없음 |
+
+→ `/www`에 위 **`part1of5-core.zip` 하나만** 받아 기존 파일 위에 그대로 압축 해제(덮어쓰기)하시면 끝입니다. (`api/config.php`는 ZIP에 없어 지워지지 않습니다.)
+- **확인 1 — 04 경제성·산출기 가이드 영상**: 영상 안에 겹쳐 뜨던 회색 재생 바가 사라지고, 영상 «바로 아래» 짙은 남색 컨트롤 행(▶ 재생 · `0:00 / 4:02` · 탐색 바 · 음소거 · CC · 전체화면)이 따로 놓입니다. 포스터 맨 아래 `고온 가열 60~80°C · 폐수·슬러지 · 배출권 · EU CBAM` 줄이 재생 중에도 100% 보입니다.
+- **확인 2 — 01 홍보관(탐사 보고서 · 기업 홍보영상 4개 국어 · 현장 실증 3편 · 제품 솔루션 7편) · 05 제품 라인업(솔루션 영상 7편) · 06 현장 실증(3편)**: 전 영상이 같은 외부 컨트롤 행으로 바뀌었고, 영상은 `object-fit: contain`(16:9 프레임 전체 그대로, 좌우/상하 잘림 없음)으로 표시됩니다. 영상 화면을 클릭하면 재생/일시정지됩니다. (브라우저 캐시가 남으면 Ctrl+F5 한 번)
+
+### 이번 갱신 내용 (2026-12-29 12:20 — v2.7 · 전 영상 외부 재생 바 · 겹침 0px)
+
+- **바뀐 파일 3개** (part1 95개 중): `index.html` 269,423 → **319,757 B** · `assets/css/style.css` 148,087 → **152,087 B** · `assets/js/app.js` 25,014 → **32,891 B**. 나머지 92개 파일 + part2~5의 mp4 16개 = 바이트 동일.
+- **구현**: `build.py` `enhance_video_players()` — `<video controls>` **26개**(인트로 스플래시 autoplay 1개는 원래 controls 없음 → 그대로)를 `.vp`(`.vp-stage` 영상 + `.vp-bar` 외부 컨트롤 행)으로 감쌈. 네이티브 `controls` 속성 **0개**.
+- **컨트롤 행**: ▶ 재생/일시정지 · 시간(`0:00 / 4:02`, `preload="none"` 영상은 카드에 적힌 길이를 먼저 표시) · 탐색 슬라이더 · 음소거 · **CC**(한국어 WebVTT `.vtt` 자막이 있는 가이드 영상만) · 전체화면. 실제 `<button>`·`range` 라 키보드(Enter/Space·화살표) 동작, ARIA 라벨은 KO/EN 자동 전환. 영상 프레임 클릭 = 재생/일시정지. 전체화면은 `.vp` 래퍼 전체(재생 바 포함).
+- **CSS**: `.mv-video, .film-video, .prod-video-el, .lgc-video { object-fit: contain }` · `.mv-16x9.mv-feature .mv-video { height: auto }`(우측 잘림 원인 제거) · `.lgc-video-wrap` flex column(영상+바 세로 배치).
+- **미니앱**: `mini-app update d9699c6d-2624-492f-b150-b9e98a0beff3` 완료 (47파일 · 14.37 MB · 페이지 596 KB · m4a 16편 그대로). 미니앱 가이드 영상은 나레이션 오디오 재생 중에도 포스터가 그대로 보이고 하단 스트립 100% 노출(브라우저 고정 회색 바 없음). 미니앱은 자막 트랙이 없어 CC 버튼 숨김.
+
+### 검증 기록 (2026-12-29 12:20, v2.7)
+
+- **Playwright (`qa/qa_videobar.py` → `qa/qa-videobar-report.json`)**: website-v2 1440×900 · 1280×720 · 1024×768 · 390×844(+추가 1920×1080 · 1366×768 · 1280×800 · 768×1024) · miniapp 390×844 — 탭별 활성 플레이어 **23개**(전체 26개 중 비활성 언어 탭 3개 제외) 전수: 네이티브 `controls` **0** · `object-fit: contain` **100%** · 16:9 비율 **100%** · **`bar.top − video.bottom = 0px` → 겹침 0.00px 전수** · 우측 클립 0px · 페이지 가로 넘침 0 · 콘솔 오류 **0** · 페이지 오류 **0**.
+- **가이드 영상 상호작용(웹 1440)**: 프레임 클릭 재생(t 0.8s) → 탐색 8s 이동(`0:08 / 4:02`) → 일시정지 → 음소거/해제 → CC 끄기/켜기(67큐, showing↔hidden) → 키보드 Enter 재생/정지 → 전체화면 진입/종료 → EN 라벨(`Play` / `Video playback controls`) 전환 모두 PASS.
+- **미니앱 상호작용(390)**: 프레임 클릭 → 재생(t 0.86s) → `0:08 / 4:02` → 일시정지 PASS · 재생 중 겹침 0px(gap 0) · 콘솔 오류 0.
+- **스크린샷**: `screenshots/PC1440_04_가이드_재생중_안가림.png`(0:08 재생 중) · `PC1440_04_가이드_5초_하단텍스트_완전노출.png`(5초 Beat A — 사진 속 그 하단 줄) · `MINIAPP390_04_가이드_재생중_안가림.png` · 01 홍보관/05 제품/06 현장 1440·390.
+- **기존 QA 재실행**: `qa/qa.py` 콘솔 0 · pageerror 0 · overflow 0 · broken 0 · brand 0 · guide 242.83s · 67큐 / `qa/qa_miniapp.py` 콘솔 0 · overflow false.
+- **GitHub 릴리즈 `v2026.12.28-v2` 자산**: `part1of5-core.zip` digest = 로컬 SHA256 `e267f85e…1ba93daf` 일치 · 비로그인 `curl -sIL` **HTTP 200** · Content-Length 37,076,798 · 익명 다운로드 SHA256 일치 · `zipfile.testzip()` OK · 엔트리 95개 · ZIP 안 `index.html` `.vp` 래퍼 26개 · `controls` 0개.
+
+## v2.6 최종 델타 안내 (2026-12-29 11:45 — **part1of5 + part2of5 + part3of5 세 ZIP** 덮어쓰기)
+
+- **바뀐 ZIP은 `part2of5-video.zip` · `part3of5-video.zip`(이번 12-29 실증 영상 3편 교체) + `part1of5-core.zip`(v2.5 최종 가이드 영상·배지 — 아직 안 올리셨다면 함께 올려 주세요. 2026-12-29 11:45 기준 실서버 `lcc-guide-ko.mp4` 404 = 미반영 확인).**
+
+| # | ZIP | 크기 | SHA256 | 상태 |
+|---|---|---|---|---|
+| 01 | `biosteel-web-v2-2026-12-28-part1of5-core.zip` | 37,069,054 B (35.35 MiB) | `116d371c32fa915295a5ed4830916e6ccb05e9d5a3bbc1be63dd251c307b11a3` | v2.5 최종 그대로 — **같이 덮어쓰기** |
+| 02 | `biosteel-web-v2-2026-12-28-part2of5-video.zip` | 56,629,435 B (54.01 MiB) | `3a76b033de8040f87993c6b18eb59df8b3b5f572ea861457b28f4949185edf7f` | **이번에 교체** (사례편 · 기술원리편) |
+| 03 | `biosteel-web-v2-2026-12-28-part3of5-video.zip` | 55,791,490 B (53.21 MiB) | `ce58410a3de6a57e4fe1678fdee6a7e9e716401868fd731fcd1cdd75aaad0d0e` | **이번에 교체** (오일 리젝션편 + 기업 홍보영상 web-v2/en/es) |
+| 04 | `biosteel-web-v2-2026-12-28-part4of5-video.zip` | 56,240,668 B (53.64 MiB) | `193bcbab2a76c7841c93e0638301f888c1d66cf1b6cb5005aef6e97627b37d33` | 변경 없음 |
+| 05 | `biosteel-web-v2-2026-12-28-part5of5-video.zip` | 36,611,237 B (34.92 MiB) | `dc791734872d742c852ca739254f56d4c8059ea6ab415274b1ef97ad222c1501` | 변경 없음 |
+
+→ `/www`에 위 **세 ZIP(01·02·03)만** 받아 기존 파일 위에 그대로 압축 해제(덮어쓰기)하시면 끝입니다. (part4·part5는 그대로 두세요. `api/config.php`는 ZIP에 없어 지워지지 않습니다.)
+- **확인 1 — 04 경제성·산출기**: 맨 위 **다크 인트로 포스터** + `GUIDE · 4분 02초` 가이드 영상(4:02.82 · 21장면 · 67큐), 입력칸 배지 **🔵 공장 입력 / 🟡 예상 기본값**.
+- **확인 2 — 01 홍보관 → 3] 현장 실증 영상 / 06 현장 실증**: 세 영상 모두 **맨 처음 약 1.6초에 새 `PROLOGUE` 타이틀 카드**(사례편 「탈지신-강(鋼) · 현장적용편」 / 원리편 「기술원리편」 / 오일편 「탈지신-유(油) · 오일리젝션 실험」)가 보이면 12-29 리마스터 반영 완료입니다. (브라우저 캐시가 남으면 Ctrl+F5 한 번)
+- 영상 오른쪽 아래 자막(CC) 버튼으로 한국어 자막이 켜집니다. (`assets/video/lcc-guide-ko.vtt` · 67큐)
+
+## 릴리즈 v2026.12.28-v2 (2026-12-29 11:45, **v2.6 최종 — 실증 영상 3편 12-29 리마스터 교체(새 `PROLOGUE` 오프닝 카드) + v2.5 최종 가이드 영상 v2.1 · 4:02.82 · 21장면 · 67큐 + LCC 배지 UX 🔵 공장 입력 / 🟡 예상 기본값 · part2·part3 교체 + part1 그대로**) — 바이오스틸 v2 최종본
+
+- Release 페이지: https://github.com/bio-steel/bio-steel-deploy-/releases/tag/v2026.12.28-v2
+- ZIP 5개 합계: **242,341,884 B (231.12 MiB)** — **111개 파일** (파일 구성은 v2.3과 동일, 내용만 갱신)
+- v2.6에서 **바뀐 ZIP은 `part2of5-video.zip` · `part3of5-video.zip`** 이고, `part1of5-core.zip`은 v2.5 최종 그대로(아직 실서버 미반영), part4·part5는 v2.2와 바이트 동일입니다.
+- 구성: `index.html` · `robots.txt` · `sitemap.xml` · 검색엔진 소유확인 3개(웹 루트) · `assets/`(css·js·img·video) · `api/` · `admin/` · `sql/`
+- 7탭(KO/EN): 01 홍보관 · 02 개요 · 03 기술·연구 · 04 경제성·산출기(LCC 6기둥 + 산출기 사용법 영상) · 05 제품 라인업 · 06 현장 실증 · 07 FAQ·문의
+
+### 이번 갱신 내용 (2026-12-29 11:45 — v2.6 최종 · 실증 영상 3편 12-29 리마스터 교체)
+
+**1) 16:9 풀HD 실증 영상 3편 — 12-29 최종 리마스터(새 `PROLOGUE` 오프닝 카드)로 교체**
+
+| 파일 | 길이 | 규격 | 용량 (이전 → 지금) | SHA256 |
+|---|---:|---|---:|---|
+| `assets/video/degrease-steel-cases.mp4` | 2:10 (129.6 s) | 1920×1080 · 30fps · H.264 High · yuv420p · AAC 48kHz · +faststart | 28.21 → **28.94 MiB** (30,343,794 B) | `2b06d3f35fa966097ddcc64d1de795f1593b2337ca0e9c98830585b4a5f2dca7` |
+| `assets/video/degrease-steel-principle.mp4` | 1:53 (113.2 s) | 동일 | 24.80 → **25.27 MiB** (26,501,923 B) | `d2eb56d272d22057397eb895e78cf187e142e94d12066cf176772c98217e3ca3` |
+| `assets/video/degrease-oil-rejection.mp4` | 1:51 (111.0 s) | 동일 | 21.06 → **21.70 MiB** (22,755,026 B) | `a526007c975c3460bb424e8ede668a25598ee9af43c064ebd104133e02e5db27` |
+
+- 12-28판과 **길이·음성·본편 100% 동일**. 전 프레임 SSIM/PSNR + PCM 비교: 차이는 **첫 49프레임(0.000–1.633 s)에만** 존재(프레임 1–48 SSIM 0.82–0.94, 프레임 50부터 전 구간 SSIM 0.987–0.997 = 재인코딩 차이), 오디오는 세 편 모두 샘플 단위 동일(0.5 s 창 전부 상관 1.0000, 최대차 0.0000).
+- **새 오프닝 카드(세 편 공통)**: 0.0초부터 `PROLOGUE` 타이틀 카드가 완전히 떠 있음 → 1.4 s 부근에서 기존 카드로 크로스페이드 → 1.633 s 이후 이전판과 동일. 사례편 `탈지신-강(鋼) / 현장적용편` + 5개 현장 목록 · 원리편 `기술원리편` + 5개 실험 목록 · 오일편 `탈지신-유(油) / 오일리젝션 실험` + 8단계 목록. 금지 브랜드·구 로고·DPF·pH 표기 0건.
+- 파일 이름·개수 그대로(`degrease-*.mp4` 3편) — **`index.html` · JSON-LD(`PT2M10S` · `PT1M53S` · `PT1M51S`, `uploadDate 2026-12-28`) · 포스터 3장 · 자막 무변경**. 카드에 적힌 재생시간(2:10 / 1:53 / 1:51)·해상도 표기가 새 영상과 그대로 일치합니다.
+- pH 13.2 마스크(원리편 「핵심 지표」 타일·하단 자막, 사례편 10대 산업 각주)는 12-28판과 동일 위치에 유지 — 템플릿 상관 타일 0.987→0.439 · 자막 0.900→0.381 · 각주 0.841→0.631 (PASS).
+
+**2) ZIP 구성 (v2.6 — part2·part3 교체, part1은 v2.5 최종 그대로)**
+
+| # | ZIP 파일 | 크기 | SHA256 | 이번 변경 | 들어 있는 내용 |
+|---|---|---|---|---|---|
+| 01 | `biosteel-web-v2-2026-12-28-part1of5-core.zip` | 37,069,054 B (35.35 MiB) | `116d371c32fa915295a5ed4830916e6ccb05e9d5a3bbc1be63dd251c307b11a3` | 그대로 (v2.5) | 95개 파일 — `index.html`, `robots.txt`, `sitemap.xml`, 소유확인 3개, `api/`, `admin/`, `sql/`, `assets/css`, `assets/js`, `assets/img`, `assets/video/*.srt`+`*.vtt`, **`lcc-guide-ko.mp4`(v2.1 최종)** |
+| 02 | `biosteel-web-v2-2026-12-28-part2of5-video.zip` | **56,629,435 B (54.01 MiB)** | `3a76b033de8040f87993c6b18eb59df8b3b5f572ea861457b28f4949185edf7f` | **교체** | 2개 파일 — `degrease-steel-cases.mp4`(12-29), `degrease-steel-principle.mp4`(12-29) |
+| 03 | `biosteel-web-v2-2026-12-28-part3of5-video.zip` | **55,791,490 B (53.21 MiB)** | `ce58410a3de6a57e4fe1678fdee6a7e9e716401868fd731fcd1cdd75aaad0d0e` | **교체** | 4개 파일 — `degrease-oil-rejection.mp4`(12-29) + `biosteel-promo-web-v2.mp4`, `biosteel-promo-en.mp4`, `biosteel-promo-es.mp4`(변경 없음) |
+| 04 | `biosteel-web-v2-2026-12-28-part4of5-video.zip` | 56,240,668 B (53.64 MiB) | `193bcbab2a76c7841c93e0638301f888c1d66cf1b6cb5005aef6e97627b37d33` | 그대로 | 9개 파일 — `biosteel-promo-zh/web.mp4` + 제품별 솔루션 영상 7편 |
+| 05 | `biosteel-web-v2-2026-12-28-part5of5-video.zip` | 36,611,237 B (34.92 MiB) | `dc791734872d742c852ca739254f56d4c8059ea6ab415274b1ef97ad222c1501` | 그대로 | 1개 파일 — `degreasing-truth-docu.mp4` |
+
+- 모든 ZIP ≤ 60 MiB (최대 54.01 MiB). 다운로드 직링크: `https://github.com/bio-steel/bio-steel-deploy-/releases/download/v2026.12.28-v2/<ZIP 파일명>`
+- 02: https://github.com/bio-steel/bio-steel-deploy-/releases/download/v2026.12.28-v2/biosteel-web-v2-2026-12-28-part2of5-video.zip
+- 03: https://github.com/bio-steel/bio-steel-deploy-/releases/download/v2026.12.28-v2/biosteel-web-v2-2026-12-28-part3of5-video.zip
+
+**3) 김도원 과장님 — `part1of5-core.zip` · `part2of5-video.zip` · `part3of5-video.zip` 세 개 덮어쓰기**
+
+1. 위 세 ZIP(01·02·03)을 내려받습니다. (part4·part5는 그대로 두세요.)
+2. `/www` 폴더에 그대로 압축 해제 — 기존 파일을 덮어씁니다. `api/config.php`는 ZIP에 없으므로 지워지지 않습니다.
+3. 확인 — ① `https://bio-steel.kr` → **04 경제성·산출기** 맨 위 다크 인트로 포스터 + `GUIDE · 4분 02초` + 배지 🔵 공장 입력 / 🟡 예상 기본값 ② **01 홍보관 → 3] 현장 실증 영상** 세 편 첫 1.6초의 새 `PROLOGUE` 카드. (캐시가 남으면 Ctrl+F5)
+
+### 검증 기록 (2026-12-29 11:45, v2.6 최종 — 12-29 실증 영상 3편 교체)
+
+- ZIP 5개 `zipfile.testzip()` OK · 엔트리 합계 95+2+4+9+1 = **111개** = `website-v2` 배포 대상 111개와 1:1 일치 · 각 엔트리 SHA256이 원본과 일치
+- ZIP 안 실증 영상 3개 SHA256 = 12-29 리마스터 원본(`biosteel-cases/principle/oil-rejection-16x9-1080p.mp4`)과 일치 · `ffprobe` 129.6 / 113.2 / 111.0 s · 1920×1080 · 30fps · h264 yuv420p · +faststart
+- **Playwright (로컬 HTTP · Chromium, `qa/qa_demo3.py` → `qa/qa-demo3-report.json`)**: 01 홍보관 `#mediaDemos` 3편 · 06 현장 실증 `#fieldFilms` 3편 — **6/6** `loadedmetadata` 후 `readyState 4` · duration 129.6 / 113.2 / 111.0 s · 1920×1080 · 재생 1.2초 뒤 `currentTime 1.16 s` 진행 · `error null` · **콘솔 오류 0 · 페이지 오류 0**
+- **사이트 전체 QA (`qa/qa.py` → `qa/qa-report.json`) 재실행**: 콘솔 오류 **0** · 페이지 오류 **0** · overflow **0** · 깨진 이미지 **0** · 브랜드 스캔 **0** · 7탭 `<button>` 7/7 · 가이드 영상 242.83 s · 1280×720 · 67큐 · LCC 기본값 239,893,333원 불변 · JSON-LD 13건
+- **금지어 스캔 (새 mp4 3편)**: 메타데이터 태그 0건(encoder/handler만) · 한국어 금지어 0건. H.264 비트스트림 우연 일치 `3GO`/`DPF`(사례 1/2 · 원리 2/0 · 오일 1/3건 — 비텍스트 문맥, 12-28판·리마스터 검증 리포트와 동일한 오탐)만 존재
+- GitHub 자산 다이제스트 = 로컬 SHA256 일치 · 비로그인 `curl -sI -L` **HTTP 200 OK** + `Content-Length` 일치 · 익명 다운로드 SHA256 일치
+- v2.1 영상 자체 검증 109/109 PASS · 미니앱 갱신 등 v2.5 기록은 아래 '이전 갱신 내용 (v2.5 최종)' 참고
+
+### 이전 갱신 내용 (2026-12-29 11:35 — v2.5 최종 · 가이드 영상 v2.1 + LCC 배지 UX)
+
+**1) 산출기 가이드 영상 v2.1 — 다크 시네마틱 '경각심' 인트로(16.90초) + 새 장면 `s08_read_report` + 새 배지 `s15` → 4:02.82 (242.82 s) · 21장면 · 67큐**
+
+| 파일 | 규격 | 용량 |
+|---|---|---:|
+| `assets/video/lcc-guide-ko.mp4` | **4:02.82 (242.82 s) · 21장면(다크 인트로 2 + 본편 19)** · 1280×720 · 16:9 · 30fps · H.264 High · 고정 QP 22(픽셀 고정) · AAC 48kHz stereo · +faststart · **자막 번인 0** | 9.99 MiB (10,475,159 B) |
+| `assets/video/lcc-guide-ko.srt` | 한국어 자막 **67큐** (인트로 4 + 본편 63, 0.000 s 동기) — 유튜브·외부 CC용 | 5.8 KB (5,981 B) |
+| `assets/video/lcc-guide-ko.vtt` | WEBVTT 한국어 자막 **67큐** — 브라우저 네이티브 CC | 5.7 KB (5,797 B) |
+| `assets/img/poster-lcc-guide-ko.jpg` | 1280×720 포스터 — 다크 인트로 Beat A 키프레임 | 0.17 MiB (181,848 B) |
+
+- **다크 인트로 (0:00–0:16.90)** — 어두운 철강 공장(① 고온 탈지조 증기 ② 코일 라인) 위 고대비 정적 타이포(생성 일러스트, 텍스트 없음).
+  - **Beat A (7.63 s)**: 경고 배지 `경고 · 원가와 탄소의 이중 압박` · 헤드라인 **`경쟁사는 이미 전기료와 탄소 비용을 줄이기 시작했습니다`** · 스트립 `고온 가열 60~80°C` · `폐수·슬러지` · `배출권 · EU CBAM`.
+  - **Beat B (9.27 s)**: 앰버 배지 `지금 확인하지 않으면, 매년 쌓이는 손실` · 헤드라인 **`그렇다면 우리 공장은,` / `매년 얼마가 더 새고 있을까요?`** · 스트립 `✓ 바꾸지 않더라도 먼저 확인` · `✓ 우리 공장 숫자로 바로 계산` · `✓ 1장 PDF 보고 근거`.
+  - 나레이션 (`ko-kr-storyteller-1`, 1.0x): A `경쟁사는 이미 세척조에서 전기료와 탄소 비용을 줄이기 시작했습니다.` / B `그렇다면 우리 공장은, 매년 얼마가 더 새고 있을까요? 당장 바꾸지 않더라도, 오늘 이 숫자만큼은 꼭 확인해 두세요.`
+  - h1 → s00은 **화이트 플래시(xfade fadewhite)**, 저역 펄스 드론 + 라이저 + 우시 + 에어리 차임(통합 −14.4 LUFS).
+- **새 장면 `s08_read_report` (「결과표, 딱 이 3군데만 보세요!」, 26.4 s)** — 스택형 차트(`s09`) 바로 뒤·서류 가이드(`s10`) 앞에 삽입. 실제 결과 카드 + **업데이트된 1장 리포트 PDF 표**에 3개의 번호 하이라이트 링: ① 맨 위 큰 숫자 `239,893,333원 / 10만톤` (약품비 증가분까지 다 빼고도 실제로 남는 순절감액) · ② `5년 누적 28억 7,872만 원 · 투자회수 2.1개월` (결재·보고 때 가장 먼저 보는 핵심 두 숫자) · ③ 항목별 `+ / −` 부호(−는 더 드는 돈, +는 아끼는 돈, 맨 아래 합계가 결과).
+- **새 배지 `s15` 재구성 (15.7 s)** — 범례 원문 + 두 카드: **🔵 파란 배지 공장 입력** = 우리 회사 거래명세서·고지서·가동 일지 숫자(바꿀수록 정확해집니다!) / **🟡 노란 배지 예상 기본값** = 바이오스틸·표준 기준 참고값(모르면 그대로 두셔도 됩니다!). `s02`·`s03`·`s04`·`s05`·`s06`·`s10`~`s13` 등 화면 캡처도 **업데이트된 사이트에서 다시 캡처**해 영상 속 배지가 홈페이지와 100% 일치합니다(옛 `자료 기반` / `예시 가정` 문구 0건).
+- 나머지 본편 장면 s00·s01·s07·s08·s09·s14·s16·s17 은 v1 그대로(타이밍 알고리즘 동일, 정지 지터 0.0000, 공식 CIRCLE 100% CI).
+- 카드 문구: 배지 `GUIDE · 4분 02초` · 부제 `4분 투자로 …` · 칩 `실제 화면 21장면` · JSON-LD `duration PT4M2S` · `uploadDate 2026-12-29`.
+
+**2) LCC 입력칸 배지 UX — 🔵 공장 입력 / 🟡 예상 기본값**
+
+- 39개 입력칸 + `스팀·가열 사용`·`연료 종류` 선택까지: **🔵 공장 입력 23곳** (파란 배지 `#E0F2FE`/`#0369A1`) — 거래명세서·고지서·가동 일지 숫자 / **🟡 예상 기본값 20곳** (앰버 배지 `#FEF3C7`/`#92400E`) — 바이오스틸·표준·정책 참고값.
+- 상단 범례: **`● 공장 입력`** — *우리 회사 거래명세서·고지서·가동 일지 숫자 (바꿀수록 정확해집니다)* · **`● 예상 기본값`** — *바이오스틸·표준 기준 참고값 (모르면 그대로 두셔도 됩니다)*. EN: `Factory input` / `BioSteel estimate`.
+- 계산식·ID·기본값·**239,893,333원 / 10만톤** 출력은 **100% 그대로**.
+
+**3) ZIP 구성 (v2.5 — part1of5 하나만 교체)**
+
+| # | ZIP 파일 | 크기 | SHA256 | v2.3 대비 | 들어 있는 내용 |
+|---|---|---|---|---|---|
+| 01 | `biosteel-web-v2-2026-12-28-part1of5-core.zip` | **37,069,054 B (35.35 MiB)** | `116d371c32fa915295a5ed4830916e6ccb05e9d5a3bbc1be63dd251c307b11a3` | **교체** | 95개 파일 — `index.html`, `robots.txt`, `sitemap.xml`, 소유확인 3개, `api/`, `admin/`, `sql/`, `assets/css`, `assets/js`, `assets/img`, `assets/video/*.srt`+`*.vtt`, **`lcc-guide-ko.mp4`(v2.1 최종)** |
+| 02 | `biosteel-web-v2-2026-12-28-part2of5-video.zip` | 55,364,825 B (52.80 MiB) | `1bcb6a62ceb5224170bfe5f5f40994bc3b3ab5221a4acebc1ed3610b85985332` | 동일 | 2개 파일 — `degrease-steel-cases.mp4`, `degrease-steel-principle.mp4` |
+| 03 | `biosteel-web-v2-2026-12-28-part3of5-video.zip` | 55,121,464 B (52.57 MiB) | `2488712018bea982a3ed56da131c114e206a626d8c14b1d54059f4ec8200d70e` | 동일 | 4개 파일 — `degrease-oil-rejection.mp4` + `biosteel-promo-web-v2/en/es.mp4` |
+| 04 | `biosteel-web-v2-2026-12-28-part4of5-video.zip` | 56,240,668 B (53.64 MiB) | `193bcbab2a76c7841c93e0638301f888c1d66cf1b6cb5005aef6e97627b37d33` | 동일 | 9개 파일 — `biosteel-promo-zh/web.mp4` + 제품별 솔루션 영상 7편 |
+| 05 | `biosteel-web-v2-2026-12-28-part5of5-video.zip` | 36,611,237 B (34.92 MiB) | `dc791734872d742c852ca739254f56d4c8059ea6ab415274b1ef97ad222c1501` | 동일 | 1개 파일 — `degreasing-truth-docu.mp4` (4:27 · 1920×1080 풀HD) |
+
+- 모든 ZIP ≤ 60 MiB (최대 53.64 MiB).
+- 다운로드 직링크: `https://github.com/bio-steel/bio-steel-deploy-/releases/download/v2026.12.28-v2/<ZIP 파일명>`
+- 01: https://github.com/bio-steel/bio-steel-deploy-/releases/download/v2026.12.28-v2/biosteel-web-v2-2026-12-28-part1of5-core.zip
+
+**4) 김도원 과장님 — `part1of5-core.zip` 하나만 덮어쓰기**
+
+1. `biosteel-web-v2-2026-12-28-part1of5-core.zip` (35.35 MiB) 하나만 내려받습니다. (part2~5는 그대로 두세요.)
+2. `/www` 폴더에 그대로 압축 해제 — 기존 파일을 덮어씁니다. `api/config.php`는 ZIP에 없으므로 지워지지 않습니다.
+3. `https://bio-steel.kr` → **04 경제성·산출기** 탭 맨 위에 **다크 인트로 포스터**와 `GUIDE · 4분 02초` 영상, 입력칸 배지 **🔵 공장 입력 / 🟡 예상 기본값**이 보이면 반영 완료입니다. (캐시가 남으면 Ctrl+F5)
+4. 영상 오른쪽 아래 자막(CC) 버튼으로 한국어 자막이 켜집니다. (`lcc-guide-ko.vtt` · 67큐)
+
+### 검증 기록 (2026-12-29 11:35, v2.5 최종)
+
+- ZIP 5개 모두 `zipfile.testzip()` OK · 엔트리 합계 95+2+4+9+1 = **111개** = `website-v2` 배포 대상 111개 파일과 1:1 일치(누락·중복 0) · 각 엔트리 SHA256이 원본과 일치
+- part1 안 `lcc-guide-ko.mp4` MD5 `15dd474aabfd531bc4b89196df2ebf3d` = v2.1 최종 `biosteel-lcc-guide-v2_1-ko-web720.mp4` 원본과 일치 · `.srt` MD5 `a124fe77bd588d9f9b56f116144a18be` · `.vtt` MD5 `18a66bdb2da0974f04260f0838c65883` (각 67큐) · `poster-lcc-guide-ko.jpg` 1280×720 · `index.html`에 `>공장 입력<` 23곳 · `>예상 기본값<` 20곳 · `src-tag doc` 0 · `GUIDE · 4분 02초` · `PT4M2S`
+- v2.1 영상 자체 검증 `v2_1/verification-report.md`: **109/109 PASS** — master 1920×1080 QP14 (35.13 MiB) · web720 1280×720 QP22 (9.99 MiB) · chat 1280×720 QP21 (13.31 MiB ≤ 13.5) · 길이 242.82 s · 7,285 frames · 21장면 · 자막 67큐 · 세 파일 모두 −14.4 LUFS · bt709(tv) · faststart · 정지 지터 **0.0000** (마스터·chat·web720) · 공식 CI 엔딩 상관 0.9999 · 금지어 0 · 옛 `자료 기반`/`예시 가정` 0
+- Playwright QA (PC 1440×900 · 모바일 390×844 · KO/EN · 로컬 HTTP): 콘솔 오류 **0** · 페이지 오류 **0** · overflow **0** · 깨진 이미지 **0** · 브랜드 스캔 **0** · 7탭 `<button>` 7/7
+- 가이드 영상 실측: `duration 242.83 s` · `1280×720` · `readyState 4` · `.vtt` **67큐 로드 · mode=showing**
+- LCC 기본값 불변: 직접 운영비 **45,560,000원** · 총 LCC **239,893,333원 / 10만톤** · CO₂ 875 tCO₂e · Payback 2.1개월
+- 배지 실측: 입력칸 배지 **공장 입력 23 / 예상 기본값 20** (KO·EN `Factory input` / `BioSteel estimate`) · 스크린샷 `screenshots/PC1440_04_산출기_v2_1_가이드영상_카드.png` · `PC1440_04_경제성_배지_공장입력_예상기본값.png` · `_배지_전력온도.png` · `_배지_탄소CBAM.png` · `PC1440_EN_04_경제성_배지.png` · `MOBILE390_04_경제성_배지.png`
+- 미니앱(픽클 `d9699c6d-2624-492f-b150-b9e98a0beff3`) 갱신: 47개 파일(페이지 1 + 46) · 14.31 MB (페이지 536 KB) · `lcc-guide-ko.m4a` **242.82 s** (0.83 MB) · 포스터 1280×720 · `<track>` 0 · 콘솔 오류 0 · `GUIDE · 4분 02초`
+- GitHub 자산 다이제스트 = 로컬 SHA256 일치, 비로그인 `curl -sI -L` **HTTP 200 OK** + `Content-Length` 일치, 익명 다운로드 후 SHA256 일치
+
+## 이전 릴리즈 기록 — v2.2 (2026-12-28 20:20, 01 홍보관 첫 섹션 `1] 탐사 보고서 「세척조의 진실」` 삽입 + 5개 ZIP)
 
 - Release 페이지: https://github.com/bio-steel/bio-steel-deploy-/releases/tag/v2026.12.28-v2
 - ZIP 5개 합계: **230,310,018 B (219.64 MiB)** / 압축 해제 후 **235,619,979 B (224.70 MiB)** — **107개 파일**
 - 구성: `index.html` · `robots.txt` · `sitemap.xml` · 검색엔진 소유확인 3개(웹 루트) · `assets/`(css·js·img·video) · `api/` · `admin/` · `sql/`
 - 7탭(KO/EN): 01 홍보관 · 02 개요 · 03 기술·연구 · 04 경제성·산출기(LCC 6기둥) · 05 제품 라인업 · 06 현장 실증 · 07 FAQ·문의
 
-### 이번 갱신 내용 (2026-12-28 20:20 — 1] 탐사 보고서 「세척조의 진실」 · 홍보관 서사 순서 · 5개 ZIP)
+### 이전 갱신 내용 (2026-12-28 20:20 — 1] 탐사 보고서 「세척조의 진실」 · 홍보관 서사 순서 · 5개 ZIP)
 
 **1) `1] 탐사 보고서 「세척조의 진실」` — 01 홍보관 맨 첫 번째 서사 섹션으로 삽입 (신규)**
 
@@ -76,8 +275,8 @@
   assets/
     css/style.css
     js/{i18n.js, lcc-v2.js, app.js}
-    img/ (히어로·배경·제품·CI · 16:9 포스터 3장 + 탐사 다큐 포스터 1장)
-    video/ (.mp4 16편[16:9 리마스터 3편 + 탐사 보고서 1편 포함] + .srt 자막 12개)
+    img/ (히어로·배경·제품·CI · 16:9 포스터 3장 + 탐사 다큐 포스터 1장 + 산출기 가이드 포스터 1장)
+    video/ (.mp4 17편[16:9 리마스터 3편 + 탐사 보고서 1편 + 산출기 가이드 1편 포함] + .srt 자막 13개 + .vtt 자막 1개)
 ```
 
 ### 이전 갱신 내용 (같은 릴리즈, 2026-12-28 16:25 — v2.1 16:9 풀HD 리마스터 3편 + 검색엔진 소유확인 파일 · 4개 ZIP)
