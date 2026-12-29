@@ -6,12 +6,66 @@
 ## 다운로드 방법 (김도원 과장님용 — 2단계면 끝)
 
 1. 아래 **v2026.12.28-v2 ZIP 7개(`part1of7`~`part7of7`)를 모두** 내려받아 **`/www` 폴더 안에 그대로 압축 해제**합니다.
-   **(v4.1(2026-12-29 저녁): 02 기술·연구 v3 영상(22.24 MiB) 교체로 파일 150개 · 406.38 MiB — ZIP 7개(`part1of7`~`part7of7`)는 v4.0과 파일명이 같지만 내용이 7개 모두 바뀌었습니다. 반드시 아래 **v4.1 최종 안내**의 7개를 새로 받아 주세요. 예전 `part1of5`~`part5of5` 5개는 v4.0에서 삭제되었습니다.)**
+   **(v4.2(2026-12-29 밤): 중복 ZERO 최종 — 01 홍보관 2편 · 02 기술·연구 영상 0편 · 05 현장 실증 **v3.1** 1편으로 재배치 → 파일 150 → **141개** · 406.38 → **347.63 MiB** — ZIP 7개(`part1of7`~`part7of7`)는 v4.1과 파일명이 같지만 내용이 7개 모두 바뀌었습니다. 반드시 아래 **v4.2 최종 안내**의 7개를 새로 받아 주세요.)**
    (각 ZIP은 사이트 루트 기준 상대 경로 — `index.html`, `assets/…` — 로 풀립니다. 일곱 ZIP을 모두 같은 폴더에 풀면 `/www`가 곧바로 사이트 루트가 됩니다.)
 2. 압축을 푼 뒤 `https://bio-steel.kr` 에서 **6탭**(KO/EN)과 문의 폼을 확인합니다.
 
-> 각 ZIP은 **단독으로 압축이 풀리는 정상 .zip** 이며 분할 조각(.z01/.part1)이 아닙니다. 업로드 한도(64 MiB) 때문에 파일을 7개 ZIP으로 나눠 담았을 뿐, 일곱 ZIP을 모두 같은 폴더에 풀면 배포본 150개 파일과 100% 동일해집니다.
+> 각 ZIP은 **단독으로 압축이 풀리는 정상 .zip** 이며 분할 조각(.z01/.part1)이 아닙니다. 업로드 한도(64 MiB) 때문에 파일을 7개 ZIP으로 나눠 담았을 뿐, 일곱 ZIP을 모두 같은 폴더에 풀면 배포본 **141개 파일(347.63 MiB)** 과 100% 동일해집니다.
 > 기존 서버의 **`api/config.php`**(DB 비밀번호·관리자 해시 등 서버 설정)는 ZIP에 들어 있지 않으므로 덮어쓰기로 지워지지 않습니다. 기존 문의 훅(`api/inquiry.php`, `admin/`)과 같은 구조입니다.
+
+## v4.2 최종 안내 (2026-12-29 밤 — **중복 ZERO 최종**: 01 홍보관 **2편** · 02 기술·연구 **영상 0편** · 05 현장 실증 **v3.1** 1편 · **ZIP 7개(`part1of7`~`part7of7`) 전부 새로 받기**)
+
+사용자 승인 `✨ 완벽! 5곳 수정 + 01(2편)·02(영상 없음)·05(v3.1 1편)으로 깔끔 확정 (추천!)`에 따라 **현장 실증 v3.1**(5곳 과학·시각 수정본, KO)을 `05 현장 실증`의 유일한 대표 영상으로 올리고 01·02·05의 중복을 모두 정리했습니다.
+
+### 1) 탭별 최종 배치 (확정)
+| 탭 | 영상 | 변경 |
+|---|---|---|
+| **01 홍보관** | **2편** — ① 탐사 보고서 「세척조의 진실」 ② BIOSTEEL® 기업 홍보영상 4개 국어(한·영·스·중) | ③ 현장 실증 v2 플래그십 다큐(KO·EN) 카드 **완전 삭제** — `3]` 섹션 수정·삭제, 01은 이제 1]·2]만 |
+| **02 기술·연구** | **0편** | `tech-research-ko.mp4/.vtt` 영상 카드·포스터·파일 **완전 제거** → 글·다이어그램(콜로이드 미셀화 · 자연평형루프 · 안전/법적 지원)만 유지 |
+| **03 경제성·산출기** | 1편 (`lcc-guide-ko`) | 유지 (LCC 가이드 v2.1 + 시뮬레이터 + 6대 경영가치 워터폴) |
+| **04 제품 라인업** | 7편 (`prod-*`) + 세차신 선박·항공·중장비 | 유지 |
+| **05 현장 실증** | **v3.1 KO 딱 1편** + 16:9 데모 3편(`degrease-steel-cases` · `principle` · `oil-rejection`) | 구 `field-evidence-v2-ko/en` 삭제 · 11행 비교표 · 12주 파일럿 · PDF 등 유지 |
+| **06 FAQ·문의** | — (PDF 5종) | 유지 (원액 pH 13.2/13.5 0건 · TALJICIN-강 TDS 수정본 포함) |
+
+### 2) 바뀐 파일
+| 파일 | 내용 |
+|---|---|
+| `assets/video/field-evidence-v3-ko.mp4` (신규) | **36.95 MiB (38,745,574 B)** · 5:28.93 (328.933초 · 9,868프레임 · 30fps) · 1280×720 (web720) · H.264 High · AAC 48kHz stereo · −14.5 LUFS · True Peak −2.1 dBFS · **번인 자막 0** · SHA256 `e928de9989283f0446ca94456bf15ebdb609e23f6d63f00b0f9ddb6ef96ce9bd` |
+| `assets/video/field-evidence-v3-ko.vtt` (신규) | 5,834 B · **79큐** · 전부 1줄(최대 24자) · **`default` CC 기본 ON** · SHA256 `2ed40ba3690e05fba9fbf51fc478b0d0dc34448b428c03721e4360da3d238644` |
+| `assets/img/poster-field-evidence-v3.jpg` (신규) | 1920×1080 · 157,265 B · v3.1 마스터 타이틀 프레임 · SHA256 `f527fda573a8b8968f53cd6dea5d87f640c38e9dfbb3f00412fe3f844a7f5f94` |
+| `index.html` (295.8 KB) · `assets/js/i18n.js` | 01·02·05 재배치 · **JSON-LD `VideoObject` 17건 = 실제 `<video controls>` 17개와 1:1** · `<title>`·meta·EN i18n(Field Evidence v3.1 · Media Hall 2편) 갱신 |
+| 삭제(9개 + raw 4) | `assets/video/tech-research-ko.mp4`·`.vtt` · `field-evidence-v2-ko.mp4`·`.vtt` · `field-evidence-v2-en.mp4`·`.vtt` · `img/poster-tech-research-ko.jpg` · `img/poster-field-evidence-v2.jpg` · `img/raw/` 구 포스터 4장 |
+
+### 3) 현장 실증 v3.1 (KO) — 5곳 과학·시각 수정
+1. **유화의 대가(0:31)** — 흐릿한 #11 풀블리드 배경 제거 → 다크 스틸 HUD + 세척조 단면 도식 + 대비 플레이트 위 게이지·숫자(10%→100%)
+2. **훅(0:08)** — `#12` 교반 비커 완전 제거 → 무인 고온 세척조 스팀(재현 이미지 · 사람 없음) → 28~33℃ 저온 세척 라인 크로스페이드 (60~80℃ 직관 표시)
+3. **결과 ④(2:05)** — VO·화면 모두 "기름이 남으면 표면장력으로 물방울 뭉침(탈지 실패) / 기름이 지워지면 물막이 쫙 퍼짐(탈지 성공·친수성)" · 좌 DX(20℃)·우 HD(65℃) 방향 확정 · 조건 `0.3t 강판 · 자사 20℃ vs 기존 65℃ · 30초 침지 후 수세`
+4. **유화 설명(0:28)** — 캡슐·미셀 고리 제거 → 기름과 물·약액이 검고 탁하게 뒤섞여 **층 분리 없음**(탁도 미터 · "탁한 유화액 — 층 분리 ✗ · 다시 꺼낼 수 없음"). 미셀 고리는 바로 다음 `micelled`에만
+5. **결론 ④(2:12.6~)** — **"탈지가 잘 된 표면은, 반드시 친수성으로 나옵니다."** 고정 + 물방울 뭉침(탈지 실패) vs 물막 퍼짐(탈지 성공 · 친수성) 비교 도식
+- 재스터디 반영: `#20` 크롭으로 상단 자막·하단 구 제품명 라벨 0px · `#28` 15분 정착 결과 구간(894 s~)으로 교체 · A사 교체 전 얼굴·휴대폰 컷 제외(첫 2.2초 와이드 슬로우) · `foam` 장면 자체 라벨 "스틸클리너"→"탈지신-강(鋼)".
+- 자동 검증 **177/177 ALL PASS** (`work/biosteel/field-evidence-v3-unified-2026-12-29/verification-report.md`) · BGM/VO 평균 −25.56 dB · 글씨 레이어 0px · AI 사람 0 · `BIOSTEEL®` 단독 엔딩 · 검증 스틸 `check-v31/1_0m31s.jpg` · `2_0m08s.jpg` · `3_2m05s.jpg` · `4_0m28s.jpg` · `5_2m09s.jpg`.
+
+### 4) ZIP 7개 (모든 ZIP 새 내용 · 모두 ≤ 60 MiB · 최대 50.81 MiB)
+| # | ZIP | 크기 | SHA256 | 담은 것 |
+|---|---|---|---|---|
+| 01 | `biosteel-web-v2-2026-12-28-part1of7-core.zip` | **53,280,491 B (50.81 MiB)** | `0476b926c48682f51b04ff4f6434ec89cd1c004f6c70b10fdc4ea392003f2bae` | 120개 — `index.html`·`style.css`·`app.js`·`i18n.js`·이미지 81장(raw 포함)·`api/`·`admin/`·`sql/`·robots/sitemap·소유확인 3·`.vtt`/`.srt` 자막·`biosteel-promo-web.mp4`·제안서 PDF(01) |
+| 02 | `biosteel-web-v2-2026-12-28-part2of7-catalog.zip` | **51,716,117 B (49.32 MiB)** | `76dad2b2f6655fe2c763e1143eb41d9e788764adccf5c95b17df0a31dab4a303` | 2개 — `세차신_카탈로그_2026-12-29.pdf` · `TALJICIN-강_TDS_2026-12-29_수정본.pdf` |
+| 03 | `biosteel-web-v2-2026-12-28-part3of7-video.zip` | **47,283,540 B (45.09 MiB)** | `d8cf45bb87d62d4987c2cbe61e5656e8f95225d6447bced49afeb7bd88975711` | 3개 — `degreasing-truth-docu.mp4`(4:27) · `prod-gang.mp4` · `prod-boiler.mp4` |
+| 04 | `biosteel-web-v2-2026-12-28-part4of7-video.zip` | **49,042,622 B (46.77 MiB)** | `af9b3e96b4fc804410954b337f4fea665f910271ad308eb1973ef0cdad6e65a1` | 4개 — **`field-evidence-v3-ko.mp4`(v3.1 · 5:29)** · `prod-soil.mp4` · 공정리스크 설명서 PDF · 세차신 기술백서 PDF |
+| 05 | `biosteel-web-v2-2026-12-28-part5of7-video.zip` | **51,779,121 B (49.38 MiB)** | `02267bb7e753ec467407858c16f7087ee79d2f102cd3f5fdbc974f34d0f3b804` | 4개 — `biosteel-promo-en.mp4` · `degrease-steel-cases.mp4`(2:10) · `prod-cooling.mp4` · `prod-sechacin.mp4` |
+| 06 | `biosteel-web-v2-2026-12-28-part6of7-video.zip` | **52,180,541 B (49.76 MiB)** | `c481be89dd37f9250c5a3f9cb0825fa25d6ca6eb1716fee9b05ab3d1802b4e32` | 4개 — `biosteel-promo-web-v2.mp4`(KO) · `degrease-steel-principle.mp4`(1:53) · `lcc-guide-ko.mp4`(4:02) · `prod-alumin.mp4` |
+| 07 | `biosteel-web-v2-2026-12-28-part7of7-video.zip` | **50,023,398 B (47.71 MiB)** | `be7c0a8e456ae7c4da90b6eebeef0df1dbd3cb34df00d595e2063681f10bf51a` | 4개 — `biosteel-promo-es.mp4` · `biosteel-promo-zh.mp4` · `degrease-oil-rejection.mp4`(1:51) · `prod-descaler.mp4` |
+
+→ **7개 ZIP을 모두 `/www`에 그대로 덮어쓰기(압축 해제)하면 끝**입니다(`api/config.php`는 ZIP에 없어 기존 서버 설정 보존).
+
+### 5) 검증 (2026-12-29 밤)
+- **파일**: 141개 · 347.63 MiB · ZIP 7개 각 `zipfile.testzip()` OK · 엔트리 SHA256 = `website-v2` 원본 일치 · 7개를 한 폴더에 풀면 141개 파일과 100% 일치(누락·중복 0) · 모든 ZIP ≤ 60 MiB
+- **GitHub 릴리즈 `v2026.12.28-v2`**: 옛 `part*of7` 자산 7개 전부 삭제 후 새 7개 업로드(잔존 0) · **비로그인 다운로드 HTTP 200** · 익명 다운로드 SHA256 = 로컬 SHA256 **7/7 일치** · 자산 digest 일치
+- **Playwright `qa_v6.py`** — PC 1440 KO / 모바일 390 KO / PC 1440 EN 6탭 전수 **PASS fails 0**: 콘솔 오류 0 · 페이지 오류 0 · 깨진 이미지 0 · 가로 넘침 0 · `.vp-bar` 겹침 0px · 16:9 · **01 홍보관 `section-media-docu` 1 + `section-media-film` 1(영상 5태그 → 보이는 2편) · 02 기술·연구 `<video>` 0 · 05 플래그십 v3.1 1편** · JSON-LD 17 ↔ html 17 (ldOnly/htmlOnly 0) · CC default ON = truth-docu · field-evidence-v3-ko · lcc-guide-ko만 · 금지어 0 · pH 13.2/13.5 0
+- **Playwright `qa_videobar.py`** — 1440×900 · 1280×720 · 1024×768 · 390×844 + 미니앱 390×844: 보이는 플레이어 **14개**(01: 2 · 02: 0 · 03: 1 · 04: 7 · 05: 4) 전부 failures 0 · 재생 바 겹침 0px · 네이티브 controls 0 · 콘솔 오류 0
+- **미니앱 `d9699c6d-2624-492f-b150-b9e98a0beff3` 갱신**: 52파일+페이지 · 53파일 · 16.95 MB · 오디오 17편(`field-evidence-v3-ko.m4a` 포함) · 6탭 전환·버튼 내비·산출기·문의 핸드오프 통과 · `qa_miniapp.py` 콘솔 0 · 깨진 이미지 0 · 넘침 0
+- 스크린샷: `work/biosteel/website-v2/screenshots/PC1440_스틸_6탭_홍보관.png` · `PC1440_스틸_02_기술연구_영상0편.png` · `PC1440_스틸_05_현장실증_v31.png` · `PC1440_스틸_05_현장실증_비교표11행.png` · `PC1440_스틸_05_현장실증_12주파일럿.png` · `PC1440_스틸_06_자료실_PDF5종.png` · `PC1440_스틸_04_제품라인업_중복삭제.png` · `PC1440_스틸_04_세차신_선박항공.png` · `PC1440_스틸_03_경제성_가치워터폴.png` · `PC1440_스틸_02_기술연구_콜로이드미셀화.png` · `PC1440_스틸_02_기술연구_안전법적지원.png`
+- `package-report.json`(v4.2) 갱신 · 이전 v4.1 표는 `package-report-v41.json` 보관
 
 ## v4.1 최종 안내 (2026-12-29 저녁 — **02 기술·연구 v3 영상 교체** · **ZIP 7개(`part1of7`~`part7of7`) 전부 새로 받기** · 파일명은 v4.0과 동일)
 
