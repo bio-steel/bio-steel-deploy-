@@ -1,18 +1,41 @@
 # BIOSTEEL v2 Website (https://bio-steel.kr) — Deployment Releases
 
-바이오스틸(bio-steel.kr) v2 홈페이지 — PC형 **6탭** B2B 포털(2026-12-29 무중복 다이어트) + 6기둥 LCC 절감 산출기 — 의 배포용 완본 파일을 GitHub Release로 제공합니다.
+바이오스틸(bio-steel.kr) v2 홈페이지 — PC형 **5탭** B2B 포털(v4.5 · 2026-12-31, 5탭 다이어트) + 6기둥 LCC 절감 산출기 — 의 배포용 완본 파일을 GitHub Release로 제공합니다.
 사이트 소스 파일은 저장소 Git 트리에 두지 않고, 각 버전의 Release ZIP 자산으로만 배포합니다.
 
 ## 다운로드 방법 (김도원 과장님용 — 2단계면 끝)
 
 1. 아래 **v2026.12.28-v2 ZIP 7개(`part1of7`~`part7of7`)를 모두** 내려받아 **`/www` 폴더 안에 그대로 압축 해제**합니다.
+   **(v4.5(2026-12-31 · 최신): `02 기술·연구` 탭 삭제 → 5탭 재번호(`01 홍보관` · `02 경제성·산출기` · `03 제품 라인업` · `04 현장 실증` · `05 FAQ·문의`) + 알짜 카드 2개 이식 · 새 공식 병기형 `BIOSTEEL®` 로고(딥 레드 + `보현채우미(주) 바이오스틸 사업부`) 전면 통일 · `세차신_카탈로그` 49.36 MB→12.02 MB · `lcc-guide-ko.mp4` CBAM 발음 「씨비에이엠」 수정 · `field-evidence-v4-ko.mp4`·OG·데모 3편 새 로고 — 배포 **142개 파일 · 311.50 MiB** · **ZIP 7개 전부 교체**. 아래 「v4.5 최종 안내」를 보세요.)**
    **(v4.4.1(2026-12-30): 잔여 문구 2건 정리 — `05 현장 실증` 「실험 6종」 04번 카드를 v4.4 다큐와 같은 **「친수성 표면 기준」**으로 교체 · 01 홍보관·02 기술·연구 캡션의 「제3자 공인 시험성적서」 문구를 **「고객 설비에서 12주 현장 파일럿으로 직접 다시 잽니다」**로 정리. 바뀐 파일은 `index.html` 1개뿐 — **`part1of7-core.zip` 1개만** 새로 받아 덮어쓰면 됩니다(나머지 6개 ZIP은 v4.4와 바이트 동일). 아래 **「v4.4.1 최종 안내」**를 보세요.)**
    (v4.4(2026-12-30): `05 현장 실증` 플래그십 다큐를 **v3.1 → v4.4**로 교체(4:29.90 · 29장면 · 59문장 · **BGM 0 · VO 단독**) — 파일 **141개** · **346.36 MiB**. ZIP 7개(`part1of7`~`part7of7`) 중 **4개 교체**(`part1of7-core` · `part2of7-catalog` · `part4of7-video` · `part6of7-video`), 3개(`part3of7`·`part5of7`·`part7of7`)는 그대로 — 아래 **「v4.4 최종 안내」**의 표를 보세요.)
    (각 ZIP은 사이트 루트 기준 상대 경로 — `index.html`, `assets/…` — 로 풀립니다. 일곱 ZIP을 모두 같은 폴더에 풀면 `/www`가 곧바로 사이트 루트가 됩니다.)
-2. 압축을 푼 뒤 `https://bio-steel.kr` 에서 **6탭**(KO/EN)과 문의 폼을 확인합니다.
+2. 압축을 푼 뒤 `https://bio-steel.kr` 에서 **5탭**(KO/EN)과 문의 폼을 확인합니다.
 
-> 각 ZIP은 **단독으로 압축이 풀리는 정상 .zip** 이며 분할 조각(.z01/.part1)이 아닙니다. 업로드 한도(64 MiB) 때문에 파일을 7개 ZIP으로 나눠 담았을 뿐, 일곱 ZIP을 모두 같은 폴더에 풀면 배포본 **141개 파일(346.36 MiB)** 과 100% 동일해집니다.
+> 각 ZIP은 **단독으로 압축이 풀리는 정상 .zip** 이며 분할 조각(.z01/.part1)이 아닙니다. 업로드 한도(64 MiB) 때문에 파일을 7개 ZIP으로 나눠 담았을 뿐, 일곱 ZIP을 모두 같은 폴더에 풀면 배포본 **142개 파일(311.50 MiB)** 과 100% 동일해집니다.
 > 기존 서버의 **`api/config.php`**(DB 비밀번호·관리자 해시 등 서버 설정)는 ZIP에 들어 있지 않으므로 덮어쓰기로 지워지지 않습니다. 기존 문의 훅(`api/inquiry.php`, `admin/`)과 같은 구조입니다.
+
+## v4.5 최종 안내 (2026-12-31 — **5탭 다이어트** · **새 공식 병기형 `BIOSTEEL®` 로고** · **12.02 MB 카탈로그** · **CBAM 발음 수정** · ZIP 7개 전부 교체)
+
+- **5탭 다이어트**: `02 기술·연구` 삭제 → **`01 홍보관` · `02 경제성·산출기` · `03 제품 라인업` · `04 현장 실증` · `05 FAQ·문의`** (KO/EN) · 알짜 2개 카드 이식 — `04 현장 실증` 비교표 위 「왜 저온(28~33℃)에서도 기름이 떨어지고 물이 맑게 유지될까요?」 · `02 경제성·산출기` 하단 「중대재해처벌법·산업안전보건법 대응 지원」 · `sitemap.xml` lastmod 2026-12-31
+- **새 공식 병기형 `BIOSTEEL®` 로고**(딥 레드 `BIOSTEEL®` + `보현채우미(주) 바이오스틸 사업부`): 헤더·푸터·JSON-LD `Brand.logo`·OG(`og-image.jpg`)·`field-evidence-v4-ko.mp4` 배지/엔딩·데모 3편(`degrease-steel-cases`·`degrease-steel-principle`·`degrease-oil-rejection`)·포스터(`poster-field-evidence-v4.jpg`). 보현채우미 `CIRCLE 100%` 공식 CI는 그대로.
+- **`세차신_카탈로그_2026-12-29.pdf`**: 49,356,160 B → **12,019,775 B (11.46 MiB)**
+- **`lcc-guide-ko.mp4`**: 76.6~80.5초 CBAM 발음 「씨밤」 → **「씨비에이엠」** (영상 18편 STT 전수 검사 추가 오류 0건)
+- 함께 유지(v4.4.1~v4.4.3): 「실험 6종」 04번 카드 「친수성 표면 기준」 · 01 캡션 「고객 설비에서 12주 현장 파일럿으로 직접 다시 잽니다」 · `field-evidence-v4-ko.mp4` 4:29.90 · BGM 0 · VO 단독
+- 배포 **142개 파일 · 311.50 MiB (326,635,461 B)** · ZIP 7개 합계 317,548,702 B · **7개 전부 교체** · 검증: `qa/qa_v45.py` PASS fails 0 · 잔여 문구 0 · 원격 자산 7/7 SHA256 일치
+
+| # | ZIP | 크기 | SHA256 | 상태 |
+|---|---|---|---|---|
+| 01 | `biosteel-web-v2-2026-12-28-part1of7-core.zip` | 53,462,778 B (50.99 MiB) | `228dcb75f5e44b6fba2831d090bc2a8432bfb60dd673add7daa48336e0d1c3d1` | 교체 (121파일 — `index.html` 5탭 274,912 B · `style.css` · `app.js` · `i18n.js` · `sitemap.xml` · 로고 PNG 2 · `og-image.jpg` · `poster-field-evidence-v4.jpg`) |
+| 02 | `biosteel-web-v2-2026-12-28-part2of7-catalog.zip` | 12,132,402 B (11.57 MiB) | `bfdf338b74225fd10c82a75d5f053ef7e4ce83459d3d0cd6ce5863153e87228b` | 교체 (세차신 카탈로그 12.02 MB) |
+| 03 | `biosteel-web-v2-2026-12-28-part3of7-video.zip` | 47,342,944 B (45.15 MiB) | `70594df79ead0d315db52fdaf2170caaa4b4a94adefb2d1d09672a2281126ab0` | 교체 |
+| 04 | `biosteel-web-v2-2026-12-28-part4of7-video.zip` | 51,233,003 B (48.86 MiB) | `3b3ca604b30b13a0c832fcff3f16f4669a239cbf3b05ecad7179d6dc36bcbf64` | 교체 (`field-evidence-v4-ko.mp4` 새 로고 · `lcc-guide-ko.mp4` CBAM) |
+| 05 | `biosteel-web-v2-2026-12-28-part5of7-video.zip` | 52,066,297 B (49.65 MiB) | `51175095c95c208c4e3f0ba258bd65f6e0f330ad8a67258f4535225b211224f7` | 교체 (`degrease-steel-cases.mp4` 새 로고) |
+| 06 | `biosteel-web-v2-2026-12-28-part6of7-video.zip` | 51,095,756 B (48.73 MiB) | `4769b5350ae54c15e78f5b369a0d881227806dfb80a9ce79219e4b5d6e6ce488` | 교체 (`degrease-steel-principle.mp4` 새 로고) |
+| 07 | `biosteel-web-v2-2026-12-28-part7of7-video.zip` | 50,215,522 B (47.89 MiB) | `65cf3e0b92e07f179d545158e4a9d72a639e2bae6bfd12b9721afec26f490898` | 교체 (`degrease-oil-rejection.mp4` 새 로고) |
+
+- Release 페이지: https://github.com/bio-steel/bio-steel-deploy-/releases/tag/v2026.12.28-v2
+- ZIP 목록·해시 원본: `work/biosteel/_release-v2/SHA256SUMS-v4.5.txt` · `release-notes-v4.5.md`
 
 ## v4.4.1 최종 안내 (2026-12-30 — **잔여 문구 2건 정리** · 05 「실험 6종」 04번 카드 → 「친수성 표면 기준」 · 01·02 캡션 「제3자 공인 시험성적서」 문구 제거 · **`part1of7-core.zip` 1개만 교체** · 영상 MP4 변경 0건)
 
